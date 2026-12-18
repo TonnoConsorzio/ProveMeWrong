@@ -1,0 +1,40 @@
+# Ipotesi di architettura
+
+## Obiettivo
+
+Un sito statico pubblicabile su GitHub Pages e usabile come plancia su un solo computer collegato alla TV. Un solo browser gestisce lo stato; le persone giocano nella stessa stanza.
+
+## Prima implementazione dopo il prototipo
+
+- HTML, CSS e JavaScript del browser, senza backend.
+- File JSON versionabili per temi originali e preset; XML solo se serve importare dati da una sorgente esistente.
+- Stato della partita in memoria; eventuale salvataggio locale va deciso a parte, con comando esplicito per azzerare.
+- Uso di percorsi relativi e asset locali per compatibilità con un repository Pages pubblicato sotto `/<nome-repo>/`.
+- Controlli grandi e leggibili da TV, ma azionabili dallo stesso computer con mouse e tastiera.
+- Accessibilità: focus visibile, contrasto, comandi da tastiera, animazioni rispettose di `prefers-reduced-motion`, suoni disattivabili.
+
+## Dati d'esempio, non mazzo ufficiale
+
+Quando il progetto passerà dal prototipo alla struttura dati, un tema originale può avere un record simile a:
+
+```json
+{
+  "id": "tema-001",
+  "text": "Le biblioteche dovrebbero restare aperte tutta la notte?",
+  "category": "quotidiano",
+  "sensitivity": "bassa",
+  "source": "originale"
+}
+```
+
+Il campo `source` rende esplicito se un tema è originale o inserito dall'utente. Il prototipo attuale usa questo testo solo come esempio scritto apposta; non importa carte o illustrazioni del gioco.
+
+## Limiti
+
+- GitHub Pages distribuisce file statici: non sincronizza la partita fra computer o telefoni diversi.
+- La pubblicazione futura dovrà verificare i diritti sui testi delle carte, sui marchi, sulle immagini e sull'eventuale uso del nome commerciale.
+- Prove, pubblicazione e repository GitHub saranno passaggi successivi; questa bozza non crea né pubblica un sito.
+
+## Prossimo passo tecnico
+
+Scegliere una delle tre direzioni visive del prototipo e fissare il nucleo del flusso. Solo dopo trasformare il prototipo in una prima implementazione statica, conservando il regolamento base e rendendo le varianti selezionabili.
