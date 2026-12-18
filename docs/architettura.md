@@ -7,8 +7,9 @@ Un sito statico pubblicabile su GitHub Pages e usabile come plancia su un solo c
 ## Prima implementazione dopo il prototipo
 
 - HTML, CSS e JavaScript del browser, senza backend.
-- File JSON versionabili per temi originali e preset; XML solo se serve importare dati da una sorgente esistente.
-- Stato della partita in memoria; eventuale salvataggio locale va deciso a parte, con comando esplicito per azzerare.
+- File JSON versionabili per Carte Dibattito originali e Criteri; XML solo se serve importare dati da una sorgente esistente.
+- Stato semantico della partita salvato in IndexedDB dopo le transizioni significative e su `visibilitychange`, con ripresa e azzeramento espliciti.
+- Il dado usa Three.js e Rapier 3D come miglioramento progressivo; il percorso DOM resta giocabile se WebGL/WASM non è disponibile.
 - Uso di percorsi relativi e asset locali per compatibilità con un repository Pages pubblicato sotto `/<nome-repo>/`.
 - Controlli grandi e leggibili da TV, ma azionabili dallo stesso computer con mouse e tastiera.
 - Accessibilità: focus visibile, contrasto, comandi da tastiera, animazioni rispettose di `prefers-reduced-motion`, suoni disattivabili.
@@ -35,6 +36,6 @@ Il campo `source` rende esplicito se un tema è originale o inserito dall'utente
 - La pubblicazione futura dovrà verificare i diritti sui testi delle carte, sui marchi, sulle immagini e sull'eventuale uso del nome commerciale.
 - Prove, pubblicazione e repository GitHub saranno passaggi successivi; questa bozza non crea né pubblica un sito.
 
-## Prossimo passo tecnico
+## Stato dell'implementazione
 
-Scegliere una delle tre direzioni visive del prototipo e fissare il nucleo del flusso. Solo dopo trasformare il prototipo in una prima implementazione statica, conservando il regolamento base e rendendo le varianti selezionabili.
+Il flusso iniziale è nella pagina prototype e usa percorsi relativi compatibili con una project site. La ricerca tecnica e i compromessi del dado sono in `docs/ricerca-implementazione-tecnica.md`.

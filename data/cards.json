@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "cards": [
+  {"id":"tema-001","text":"Le biblioteche dovrebbero restare aperte tutta la notte?","category":"quotidiano","sensitivity":"bassa","source":"originale"},
+  {"id":"tema-002","text":"Ogni città dovrebbe avere una giornata senza automobili?","category":"società","sensitivity":"bassa","source":"originale"},
+  {"id":"tema-003","text":"Le vacanze dovrebbero durare un mese in più?","category":"quotidiano","sensitivity":"bassa","source":"originale"},
+  {"id":"tema-004","text":"Un robot dovrebbe poter essere eletto sindaco?","category":"futuro","sensitivity":"bassa","source":"originale"},
+  {"id":"tema-005","text":"I musei dovrebbero avere una notte al mese completamente al buio?","category":"cultura","sensitivity":"bassa","source":"originale"},
+  {"id":"tema-006","text":"Dovremmo poter scegliere il meteo per il nostro compleanno?","category":"quotidiano","sensitivity":"bassa","source":"originale"}
+  ]
+}

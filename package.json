@@ -1,0 +1,8 @@
+{
+  "name": "prove-me-wrong",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
