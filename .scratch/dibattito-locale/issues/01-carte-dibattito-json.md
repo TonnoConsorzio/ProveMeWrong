@@ -4,9 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Il mazzo incluso è caricato da un percorso relativo e contiene dati originali di esempio.
 - [ ] JSON non valido, schema incompleto, mazzo vuoto e ID duplicati mostrano un errore leggibile senza sostituire il mazzo attivo.
 - [ ] La partita pesca una Carta Dibattito non ancora usata e conserva lo storico delle carte.
 - [ ] Il controller espone transizioni verificabili per setup, carta corrente, punteggi, fase e storico.
+
+## Answer
+
+Implementato il mazzo versionato in `data/cards.json`, il validatore/caricatore e il controller semantico in `prototype/ui/game.js`. La UI usa il controller e pesca carte senza ripetizioni prima di esaurire il mazzo. Test Node inclusi.

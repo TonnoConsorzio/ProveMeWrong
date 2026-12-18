@@ -28,7 +28,7 @@ export function validateDeck(document) {
   }
 
   const seenIds = new Set();
-  return document.cards.map((card, index) => {
+  const cards = document.cards.map((card, index) => {
     if (!card || typeof card !== "object" || Array.isArray(card)) {
       throw new DeckValidationError(`Carta ${index + 1} non valida.`);
     }
@@ -46,6 +46,11 @@ export function validateDeck(document) {
 
     return Object.fromEntries(CARD_FIELDS.map((field) => [field, card[field].trim()]));
   });
+
+  if (document.version !== 1) {
+    throw new DeckValidationError("Versione mazzo non supportata: atteso version 1.");
+  }
+  return cards;
 }
 
 export function parseDeckJson(text) {
@@ -111,6 +116,7 @@ export function createGameController({ deck, random = Math.random, now = Date.no
     phase: "setup",
     scores: { Gandhi: 0, Hitler: 0 },
     history: [],
+    rounds: [],
     usedCardIds: [],
     currentCard: null,
     criterion: null,
@@ -134,8 +140,17 @@ export function createGameController({ deck, random = Math.random, now = Date.no
 
   return {
     getState: snapshot,
-    start() {
+    getMutableState() {
+      return state;
+    },
+    restore(saved) {
+      Object.assign(state, structuredClone(saved));
+      return snapshot();
+    },
+    start(settings = {}) {
       if (state.phase !== "setup") throw new Error("La partita è già iniziata.");
+      state.researchDuration = settings.researchDuration ?? 300;
+      state.turnDuration = settings.turnDuration ?? 60;
       state.currentCard = pickCard();
       state.activeTeam = "Hitler";
       state.turnIndex = 0;
@@ -152,6 +167,17 @@ export function createGameController({ deck, random = Math.random, now = Date.no
       move("debate");
       return snapshot();
     },
+    nextTurn() {
+      if (state.phase !== "debate") throw new Error("Il dibattito non è attivo.");
+      if (state.turnIndex >= 5) {
+        move("verdict");
+        return snapshot();
+      }
+      state.turnIndex += 1;
+      state.activeTeam = state.activeTeam === "Hitler" ? "Gandhi" : "Hitler";
+      state.updatedAt = now();
+      return snapshot();
+    },
     toVerdict() {
       if (state.phase !== "debate") throw new Error("Il dibattito non è attivo.");
       move("verdict");
@@ -162,7 +188,15 @@ export function createGameController({ deck, random = Math.random, now = Date.no
         throw new Error("La Sentenza non è disponibile.");
       }
       state.scores[winner] += 1;
-      state.history.push({ card: { ...state.currentCard }, criterion: state.criterion, winner });
+      const round = {
+        card: { ...state.currentCard },
+        cardText: state.currentCard.text,
+        criterion: state.criterion,
+        winner,
+        durationMs: Math.max(0, now() - (state.debateStartedAt || state.roundStartedAt || now()))
+      };
+      state.history.push(round);
+      state.rounds.push(round);
       move("score");
       return snapshot();
     },

@@ -10,6 +10,7 @@ Contesto singolo. Consultare `GLOSSARY.md`, `docs/adr/` e `docs/ricerca-implemen
 
 - Il gruppo ha approvato la granularità dei sette ticket verticali sotto elencati.
 - Il repository resta una plancia locale a schermo singolo; il salvataggio serve al recupero sullo stesso origin.
+- I sette ticket di implementazione sono stati completati sulla branch `integration/plancia-locale`; la scelta temporanea del sesto Criterio è “Scelta del giudice”.
 
 ## Not yet specified
 

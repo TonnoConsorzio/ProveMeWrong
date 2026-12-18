@@ -10,7 +10,7 @@ Un sito statico pubblicabile su GitHub Pages e usabile come plancia su un solo c
 - File JSON versionabili per Carte Dibattito originali e Criteri; XML solo se serve importare dati da una sorgente esistente.
 - Stato semantico della partita salvato in IndexedDB dopo le transizioni significative e su `visibilitychange`, con ripresa e azzeramento espliciti.
 - Il dado usa Three.js e Rapier 3D come miglioramento progressivo; il percorso DOM resta giocabile se WebGL/WASM non è disponibile.
-- Uso di percorsi relativi e asset locali per compatibilità con un repository Pages pubblicato sotto `/<nome-repo>/`.
+- Uso di percorsi relativi e asset locali per compatibilità con un repository Pages pubblicato sotto `/<nome-repo>/`; il prototype del dado è l'eccezione temporanea e usa moduli ESM versionati da CDN, da vendorizzare prima di una distribuzione offline.
 - Controlli grandi e leggibili da TV, ma azionabili dallo stesso computer con mouse e tastiera.
 - Accessibilità: focus visibile, contrasto, comandi da tastiera, animazioni rispettose di `prefers-reduced-motion`, suoni disattivabili.
 

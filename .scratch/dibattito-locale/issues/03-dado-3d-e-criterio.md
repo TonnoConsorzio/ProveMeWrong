@@ -4,9 +4,13 @@
 
 **Blocked by:** 01: Carte Dibattito da JSON e modello della partita
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Il dado usa un corpo dinamico, un tavolo fisso, gravità e collisioni reali.
 - [ ] Il risultato viene letto solo quando il dado è stabilizzato e produce un Criterio data-driven.
 - [ ] Il lancio non blocca il recupero semantico della partita.
 - [ ] WebGL/WASM non disponibile produce un fallback accessibile con risultato annunciato.
+
+## Answer
+
+Implementato il lancio Three.js + Rapier 3D con tavolo fisso, dado dinamico, gravità, CCD e soglia di stabilizzazione. I sei Criteri arrivano da `data/criteria.json`; se il runtime grafico fallisce resta il pulsante “Usa dado semplificato” con annuncio live.
