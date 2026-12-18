@@ -12,7 +12,7 @@
 .scorebar{position:fixed;z-index:5;top:18px;left:clamp(12px,2.4vw,36px);right:clamp(12px,2.4vw,36px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.team{min-width:clamp(150px,17vw,220px);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;border:3px solid #fff;border-radius:17px;background:#0b0b0b;color:#fff;box-shadow:4px 5px 0 #000;font-weight:950;transition:transform .45s cubic-bezier(.2,1.3,.3,1),box-shadow .45s}.team.gandhi{background:var(--red)}.team.hitler{background:var(--black)}.team.active{position:fixed;z-index:4;inset:0;width:100vw;height:100vh;min-width:0;display:grid;place-items:center;align-content:center;gap:24px;padding:0;border:0;border-radius:0;box-shadow:none;transform:none;font-size:clamp(52px,12vw,160px)}.team.active:after{content:"TURNO";position:absolute;margin-top:clamp(150px,22vh,260px);font-size:clamp(12px,2vw,20px);letter-spacing:.2em}.team.active .points{min-width:clamp(90px,18vw,220px);height:clamp(90px,18vw,220px);font-size:clamp(48px,10vw,110px);border-radius:24px}.points{display:grid;place-items:center;min-width:44px;height:44px;border:2px solid #fff;border-radius:11px;background:#fff;color:#0b0b0b;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
 .arena{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 24px 90px;overflow:hidden;transition:background .45s}.arena[data-phase="research"]{flex-direction:column;gap:22px;padding-top:132px;padding-bottom:110px}.topic{width:min(930px,88vw);padding:clamp(28px,5vw,64px);border:1px solid #303030;border-radius:30px;background:#151515;box-shadow:var(--shadow);text-align:center;transition:transform .55s,opacity .55s,width .55s,padding .55s}.topic-text{font-size:clamp(32px,5.6vw,76px);line-height:1.04;font-weight:950;letter-spacing:-.06em}.arena[data-phase="reveal"] .topic{animation:card-in .85s cubic-bezier(.2,1.2,.3,1) both}.arena[data-phase="research"] .topic{width:min(710px,78vw);padding:22px;border-radius:22px}.arena[data-phase="research"] .topic-text{font-size:clamp(20px,2.8vw,35px);line-height:1.1}@keyframes card-in{from{opacity:0;transform:translateY(35px) scale(.72) rotate(-3deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 .phase-panel{position:fixed;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}.arena[data-phase="research"] .research-panel{position:static;transform:none}.phase-label{font-size:clamp(12px,1.3vw,16px);font-weight:950;letter-spacing:.2em}.phase-time{margin-top:6px;font-size:clamp(80px,15vw,190px);font-weight:1000;line-height:.85;letter-spacing:-.1em;font-variant-numeric:tabular-nums;text-shadow:4px 5px 0 #000}.research-panel .phase-time{font-size:clamp(48px,8vw,88px);color:var(--red);text-shadow:none}.turn-panel{position:fixed;z-index:5;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;background:#0004}.turn-panel strong{font-size:clamp(48px,12vw,150px);line-height:.85;letter-spacing:-.08em;text-shadow:5px 6px 0 #000}.turn-panel small{display:block;margin-top:20px;font-size:clamp(15px,2vw,24px);font-weight:900;letter-spacing:.08em}
-.die-panel{position:fixed;z-index:7;inset:0;display:grid;place-items:center;padding:20px;background:#000b}.die-card{width:min(700px,100%);padding:22px;border:3px solid #fff;border-radius:25px;background:#151515;box-shadow:var(--shadow);text-align:center}.die-card h2{margin-bottom:4px}.die-card p{color:#d5d5d5}#die-scene{height:clamp(220px,43vh,430px);width:100%;border-radius:18px;background:linear-gradient(#252525,#090909);overflow:hidden}.die-result{min-height:30px;margin:12px 0;font-size:clamp(20px,3vw,30px);font-weight:950}.die-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.hammer{position:fixed;z-index:6;bottom:22px;left:50%;transform:translateX(-50%);min-width:190px;min-height:58px}.hammer:hover{transform:translateX(-50%) translateY(-2px)}.debate-clock{position:fixed;z-index:6;top:24px;left:50%;transform:translateX(-50%);padding:8px 16px;border:2px solid #fff;border-radius:999px;background:#0b0b0b;color:#fff;font-size:22px;font-weight:950;font-variant-numeric:tabular-nums}
+.die-stage{position:fixed;z-index:4;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3b1518 0,#170b0d 42%,#050505 100%);pointer-events:none}.die-stage::after{content:"";position:absolute;inset:auto 0 0;height:22vh;background:linear-gradient(transparent,#050505);pointer-events:none}#die-scene{position:absolute;inset:0;width:100vw;height:100vh;display:block} .die-hud{position:relative;z-index:1;display:grid;place-items:center;gap:8px;text-align:center;pointer-events:none}.die-hud h2{margin:0;font-size:clamp(30px,5vw,64px);letter-spacing:-.05em;text-shadow:4px 5px 0 #000}.die-hud p{margin:0;color:#ddd;font-size:clamp(14px,2vw,20px)}.die-result{min-height:30px;margin:12px 0;font-size:clamp(20px,3vw,30px);font-weight:950;text-shadow:3px 4px 0 #000}.die-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;pointer-events:auto}.hammer{position:fixed;z-index:6;bottom:22px;left:50%;transform:translateX(-50%);min-width:190px;min-height:58px}.hammer:hover{transform:translateX(-50%) translateY(-2px)}.debate-clock{position:fixed;z-index:6;top:24px;left:50%;transform:translateX(-50%);padding:8px 16px;border:2px solid #fff;border-radius:999px;background:#0b0b0b;color:#fff;font-size:22px;font-weight:950;font-variant-numeric:tabular-nums}
 .overlay{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:20px;background:#000d}.dialog{text-align:center}.dialog h2{margin-bottom:24px}.winners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.winner{min-height:104px;border:3px solid #fff;border-radius:20px;font-size:clamp(20px,3vw,30px);font-weight:950;box-shadow:5px 6px 0 #000}.winner.g{background:var(--red);color:#fff}.winner.h{background:#0b0b0b;color:#fff}.recap{max-height:85vh;overflow:auto}.final-score{display:flex;justify-content:center;align-items:center;gap:22px;margin:20px 0 24px;font-size:clamp(40px,7vw,72px);font-weight:1000}.final-score .g{color:var(--red)}.final-score .h{color:#fff}.round-list{display:grid;gap:8px;margin:0 0 24px;padding:0;list-style:none;text-align:left}.round-list li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 13px;border:1px solid #555;border-radius:12px;background:#0b0b0b}.round-list small{grid-column:1/-1;color:#bbb}.error{position:fixed;z-index:20;right:15px;bottom:15px;max-width:min(440px,calc(100% - 30px));padding:14px 16px;border:2px solid #fff;border-radius:12px;background:var(--red);font-weight:800}
 @media(max-width:600px){.setting{grid-template-columns:1fr}.scorebar{top:10px;left:10px;right:10px}.team{min-width:0;width:calc(50% - 8px);padding:8px 9px;border-width:2px}.team.active:after{margin-top:58px}.arena{padding:90px 14px 92px}.topic,.arena[data-phase="research"] .topic{width:100%;padding:28px 20px}.topic-text{font-size:clamp(30px,9vw,54px)}.arena[data-phase="research"] .topic-text{font-size:clamp(19px,5vw,26px)}.debate-clock{top:57px;font-size:18px}.hammer{bottom:15px;width:calc(100% - 40px);max-width:360px}.winners{gap:9px}.winner{min-height:84px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -21,7 +21,7 @@
 <div id="app">
 <section class="setup" id="setup"><div class="setup-card"><h1>Nuova partita</h1><p class="muted">Una plancia locale. Configura i tempi e lascia che il dado scelga il Criterio.</p><div class="setup-fields"><label class="setting" for="research-duration"><span>Ricerca (secondi)</span><input id="research-duration" type="number" min="1" max="3600" value="300" inputmode="numeric"></label><label class="setting" for="turn-duration"><span>Ogni turno (secondi)</span><input id="turn-duration" type="number" min="0" max="3600" value="60" inputmode="numeric"><small>Inserisci 0 per giocare senza timer del turno.</small></label><label class="setting" for="mute-sounds"><span>Suoni</span><input id="mute-sounds" type="checkbox"> <small>Disattiva gli avvisi sonori senza cambiare il flusso.</small></label></div><button class="btn btn-red start" id="start-game" disabled>Inizia partita</button><div class="resume" id="resume-box" hidden><strong>Partita salvata trovata</strong><div class="resume-actions"><button class="btn" id="resume-game">Riprendi</button><button class="btn" id="discard-save">Nuova partita</button></div></div></div></section>
 <section id="game" hidden><header class="scorebar" aria-label="Punteggio"><div class="team gandhi" id="gandhi-team"><span>Gandhi</span><span class="points" id="gandhi-score">0</span></div><div class="team hitler" id="hitler-team"><span>Hitler</span><span class="points" id="hitler-score">0</span></div></header><div class="debate-clock" id="debate-clock" hidden>00:00</div><main class="arena" id="arena" data-phase="reveal"><article class="topic"><div class="topic-text" id="topic-text"></div></article><div class="phase-panel research-panel" id="research-panel" hidden><div class="phase-label">RICERCA</div><div class="phase-time" id="research-time">05:00</div></div><div class="turn-panel" id="turn-panel" hidden><div><strong id="turn-name">HITLER</strong><small>Premi SPAZIO per passare il turno</small></div></div></main><button class="btn btn-red hammer" id="hammer" hidden>🔨 &nbsp; Sentenza</button></section>
-<div class="die-panel" id="die-panel" hidden><div class="die-card"><h2>Tira il dado</h2><p>Il Criterio guida la Sentenza di questo dibattito.</p><canvas id="die-scene" aria-label="Dado 3D sul tavolo virtuale">Dado 3D non disponibile. Usa il pulsante Tira il dado.</canvas><div class="die-result" id="die-result" aria-live="polite">Pronto al lancio.</div><div class="die-actions"><button class="btn btn-red" id="roll-die">Tira il dado</button><button class="btn" id="manual-die" hidden>Usa dado semplificato</button></div></div></div>
+<div class="die-stage" id="die-stage" hidden><canvas id="die-scene" aria-label="Dado 3D sul tavolo virtuale">Dado 3D non disponibile.</canvas><div class="die-hud"><h2>Tira il dado</h2><p>Il Criterio guida la Sentenza</p><div class="die-result" id="die-result" aria-live="polite">Pronto al lancio.</div><div class="die-actions"><button class="btn btn-red" id="roll-die">Tira il dado</button><button class="btn" id="manual-die" hidden>Usa dado semplificato</button></div></div></div>
 <div class="overlay" id="verdict" hidden><div class="dialog"><h2>Chi vince?</h2><div class="winners"><button class="winner g" data-winner="Gandhi">Gandhi</button><button class="winner h" data-winner="Hitler">Hitler</button></div></div></div><div class="overlay" id="finish" hidden><div class="dialog recap"><h2 id="champion">Partita finita</h2><div class="final-score"><span class="g" id="final-gandhi">0</span><span>:</span><span class="h" id="final-hitler">0</span></div><p id="total-duration" class="muted"></p><ol class="round-list" id="round-list"></ol><button class="btn btn-red start" id="play-again">Rigioca</button></div></div><div class="error" id="error" hidden role="alert"></div><div id="announcement" class="sr" aria-live="assertive"></div>
 </div>
 <script type="module">
@@ -31,10 +31,10 @@ const blankState=(settings={})=>({version:1,phase:"setup",scores:{Gandhi:0,Hitle
 async function loadCards(){try{cards=await loadDeck("../../data/cards.json");$("#start-game").disabled=false}catch{cards=[];$("#start-game").disabled=true;showError("Il mazzo JSON non è disponibile: avvia la plancia da un server locale o pubblicato.")}}
 async function loadCriteria(){try{const response=await fetch("../../data/criteria.json",{cache:"no-store"}),value=await response.json();if(value?.version!==1||!Array.isArray(value.criteria)||value.criteria.length!==6||value.criteria.some(item=>typeof item!=="string"||!item.trim()))throw new Error("schema");criteria=value.criteria;$("#start-game").disabled=false}catch{criteria=[];$("#start-game").disabled=true;showError("Il file dei Criteri non è disponibile: il dado non può essere avviato.")}}
 function openDb(){return new Promise((resolve,reject)=>{const request=indexedDB.open("dibattito-locale",1);request.onupgradeneeded=()=>request.result.createObjectStore("state",{keyPath:"key"});request.onsuccess=()=>{db=request.result;resolve(db)};request.onerror=()=>reject(request.error)})}function saveState(){if(!db||!state||state.phase==="setup")return;const copy=structuredClone(state);copy.key="game-state-v1";copy.deckKey=state.deckKey||cards.map(card=>card.id).join("|");copy.updatedAt=now();const request=db.transaction("state","readwrite").objectStore("state").put(copy);request.onerror=()=>showError("Salvataggio non riuscito: la partita continua ma resta solo in memoria.")}function loadSaved(){return new Promise(resolve=>{if(!db)return resolve(null);const request=db.transaction("state").objectStore("state").get("game-state-v1");request.onsuccess=()=>resolve(request.result||null);request.onerror=()=>resolve(null)})}function clearSaved(){db?.transaction("state","readwrite").objectStore("state").delete("game-state-v1")}
-function render(){if(!state)return;const phase=state.phase;$("#arena").dataset.phase=phase;$("#topic-text").textContent=state.currentCard?.text||"";$("#gandhi-score").textContent=state.scores.Gandhi;$("#hitler-score").textContent=state.scores.Hitler;$("#gandhi-team").classList.toggle("active",phase==="debate"&&state.activeTeam==="Gandhi");$("#hitler-team").classList.toggle("active",phase==="debate"&&state.activeTeam==="Hitler");document.body.dataset.activeTeam=phase==="debate"?state.activeTeam:"";$("#research-panel").hidden=phase!=="research";$("#research-time").textContent=clock((state.phaseDeadline-now())/1000);$("#debate-clock").hidden=phase!=="debate"||!state.turnDuration;$("#debate-clock").textContent=clock((state.turnDeadline-now())/1000);$("#turn-panel").hidden=phase!=="debate";$("#turn-name").textContent=(state.activeTeam||"Hitler").toUpperCase();$("#hammer").hidden=phase!=="debate";$("#gandhi-team").setAttribute("aria-label",`Gandhi, ${state.scores.Gandhi} carte`);$("#hitler-team").setAttribute("aria-label",`Hitler, ${state.scores.Hitler} carte`)}
+function render(){if(!state)return;const phase=state.phase;$("#arena").dataset.phase=phase;$("#topic-text").textContent=state.currentCard?.text||"";$("#gandhi-score").textContent=state.scores.Gandhi;$("#hitler-score").textContent=state.scores.Hitler;$("#gandhi-team").classList.toggle("active",phase==="debate"&&state.activeTeam==="Gandhi");$("#hitler-team").classList.toggle("active",phase==="debate"&&state.activeTeam==="Hitler");document.body.dataset.activeTeam=phase==="debate"?state.activeTeam:"";$("#research-panel").hidden=phase!=="research";$("#research-time").textContent=clock((state.phaseDeadline-now())/1000);$("#debate-clock").hidden=phase!=="debate"||!state.turnDuration;$("#debate-clock").textContent=clock((state.turnDeadline-now())/1000);$("#turn-panel").hidden=phase!=="debate";$("#turn-name").textContent=(state.activeTeam||"Hitler").toUpperCase();$("#hammer").hidden=phase!=="debate";$("#die-stage").hidden=phase!=="die";$("#gandhi-team").setAttribute("aria-label",`Gandhi, ${state.scores.Gandhi} carte`);$("#hitler-team").setAttribute("aria-label",`Hitler, ${state.scores.Hitler} carte`)}
 function tick(){if(!state)return;const current=now();if(state.phase==="reveal"&&current>=state.phaseDeadline)startResearch();else if(state.phase==="research"&&current>=state.phaseDeadline)startDie();else if(state.phase==="debate"&&state.turnDuration&&state.turnDeadline&&current>=state.turnDeadline){announce(`Tempo scaduto: turno di ${state.activeTeam}. Premi Spazio per continuare.`);ring();state.turnDeadline=0;saveState()}render()}function beginLoop(){clearInterval(timer);timer=setInterval(tick,250);tick()}function stopLoop(){clearInterval(timer);clearTimeout(transition)}
-function startNewGame(){const research=Math.max(1,Math.min(3600,Number($("#research-duration").value)||300)),turn=Math.max(0,Math.min(3600,Number($("#turn-duration").value)||0));controller=createGameController({deck:{version:1,cards}});state=controller.start({researchDuration:research,turnDuration:turn});state.gameStartedAt=now();state.deckKey=cards.map(card=>card.id).join("|");state.phaseDeadline=now()+4000;state.roundStartedAt=now();$("#setup").hidden=true;$("#game").hidden=false;clearSaved();render();saveState();announce(`Nuova Carta Dibattito: ${state.currentCard.text}`);beginLoop()}function nextCard(){controller.nextRound();state=controller.getMutableState();state.phaseDeadline=now()+4000;state.roundStartedAt=now();state.updatedAt=now();render();saveState();announce(`Nuova Carta Dibattito: ${state.currentCard.text}`)}function startResearch(){controller.toResearch();state=controller.getMutableState();state.phaseDeadline=now()+state.researchDuration*1000;state.updatedAt=now();render();saveState();announce(`Ricerca iniziata. Mancano ${state.researchDuration} secondi.`)}async function startDie(){state.phase="die";state.phaseDeadline=null;render();saveState();$("#die-panel").hidden=false;$("#die-result").textContent="Il dado sta per essere lanciato…";await rollDie()}
-function startDebate(){controller.toDebate();state=controller.getMutableState();state.activeTeam="Hitler";state.turnIndex=0;state.debateStartedAt=now();state.turnDeadline=state.turnDuration?now()+state.turnDuration*1000:null;$("#die-panel").hidden=true;render();saveState();announce("Turno di Hitler. Premi SPAZIO per passare a Gandhi.")}function nextTurn(){if(state.phase!=="debate")return;controller.nextTurn();state=controller.getMutableState();if(state.phase==="verdict"){openVerdict();return}state.turnDeadline=state.turnDuration?now()+state.turnDuration*1000:null;render();saveState();announce(`Turno di ${state.activeTeam}.`)}function openVerdict(){if(state.phase!=="verdict"){controller.toVerdict();state=controller.getMutableState()}state.turnDeadline=null;$("#verdict").hidden=false;render();saveState();announce("Sentenza: scegli la squadra vincente.")}
+function startNewGame(){const research=Math.max(1,Math.min(3600,Number($("#research-duration").value)||300)),turn=Math.max(0,Math.min(3600,Number($("#turn-duration").value)||0));controller=createGameController({deck:{version:1,cards}});state=controller.start({researchDuration:research,turnDuration:turn});state.gameStartedAt=now();state.deckKey=cards.map(card=>card.id).join("|");state.phaseDeadline=now()+4000;state.roundStartedAt=now();$("#setup").hidden=true;$("#game").hidden=false;clearSaved();render();saveState();announce(`Nuova Carta Dibattito: ${state.currentCard.text}`);beginLoop()}function nextCard(){controller.nextRound();state=controller.getMutableState();state.phaseDeadline=now()+4000;state.roundStartedAt=now();state.updatedAt=now();render();saveState();announce(`Nuova Carta Dibattito: ${state.currentCard.text}`)}function startResearch(){controller.toResearch();state=controller.getMutableState();state.phaseDeadline=now()+state.researchDuration*1000;state.updatedAt=now();render();saveState();announce(`Ricerca iniziata. Mancano ${state.researchDuration} secondi.`)}async function startDie(){state.phase="die";state.phaseDeadline=null;render();saveState();$("#die-result").textContent="Il dado sta per essere lanciato…";await rollDie()}
+function startDebate(){controller.toDebate();state=controller.getMutableState();state.activeTeam="Hitler";state.turnIndex=0;state.debateStartedAt=now();state.turnDeadline=state.turnDuration?now()+state.turnDuration*1000:null;render();saveState();announce("Turno di Hitler. Premi SPAZIO per passare a Gandhi.")}function nextTurn(){if(state.phase!=="debate")return;controller.nextTurn();state=controller.getMutableState();if(state.phase==="verdict"){openVerdict();return}state.turnDeadline=state.turnDuration?now()+state.turnDuration*1000:null;render();saveState();announce(`Turno di ${state.activeTeam}.`)}function openVerdict(){if(state.phase!=="verdict"){controller.toVerdict();state=controller.getMutableState()}state.turnDeadline=null;$("#verdict").hidden=false;render();saveState();announce("Sentenza: scegli la squadra vincente.")}
 function award(winner){$("#verdict").hidden=true;controller.award(winner);state=controller.getMutableState();state.phase="score";render();saveState();const score=$(winner==="Gandhi"?"#gandhi-score":"#hitler-score");if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!$("#mute-sounds").checked)score.animate?.([{transform:"scale(1)"},{transform:"scale(1.5)"},{transform:"scale(1)"}],{duration:900,easing:"cubic-bezier(.2,1.3,.3,1)"});transition=setTimeout(()=>{if(state.scores[winner]>=5)showFinish();else nextCard()},1100)}function showFinish(){stopLoop();state.phase="finished";state.phaseDeadline=null;saveState();$("#final-gandhi").textContent=state.scores.Gandhi;$("#final-hitler").textContent=state.scores.Hitler;$("#champion").textContent=state.scores.Gandhi>state.scores.Hitler?"Vince Gandhi":"Vince Hitler";$("#total-duration").textContent=`Durata totale: ${clock((now()-(state.gameStartedAt||now()))/1000)}`;$("#round-list").replaceChildren(...state.rounds.map((round,index)=>{const row=document.createElement("li"),title=document.createElement("span"),meta=document.createElement("small");title.textContent=`${index+1}. ${round.cardText}`;meta.textContent=`${round.winner} · ${round.criterion} · dibattito ${clock(round.durationMs/1000)}`;row.append(title,meta);return row}));$("#finish").hidden=false;announce(`Partita finita. ${$("#champion").textContent}.`)}function resetToSetup(){stopLoop();$("#finish").hidden=true;$("#verdict").hidden=true;$("#die-panel").hidden=true;$("#game").hidden=true;$("#setup").hidden=false;document.body.dataset.activeTeam="";state=null;controller=null;clearSaved();checkSaved()}
 function ring(){if($("#mute-sounds").checked||localStorage.getItem("debate-mute")==="1")return;try{const context=new (window.AudioContext||window.webkitAudioContext)(),osc=context.createOscillator(),gain=context.createGain();osc.frequency.value=740;gain.gain.value=.05;osc.connect(gain);gain.connect(context.destination);osc.start();osc.stop(context.currentTime+.16)}catch{}}function randomCriterion(){return criteria[Math.floor(Math.random()*criteria.length)]}
 async function rollDie(){try{if(!physics)physics=await createPhysics();if(!physics)throw new Error("fisica non disponibile");physics.roll(result=>{state.criterion=result;$("#die-result").textContent=`Criterio: ${result}`;announce(`Criterio: ${result}`);setTimeout(startDebate,900)})}catch{$("#die-result").textContent="La fisica 3D non è disponibile.";$("#manual-die").hidden=false;$("#roll-die").textContent="Riprova il dado 3D";showError("Uso il dado semplificato: la partita resta giocabile.")}}
@@ -43,6 +43,274 @@ function restoreUi(){if(state.phase==="die"){$("#die-panel").hidden=false;rollDi
 function validSaved(value){return value&&value.version===1&&value.deckKey===cards.map(card=>card.id).join("|")&&value.currentCard&&value.scores&&Array.isArray(value.rounds)&&Array.isArray(value.usedCardIds)}
 async function checkSaved(){const saved=await loadSaved();const usable=validSaved(saved);$("#resume-box").hidden=!usable;$("#resume-game").onclick=()=>{controller=createGameController({deck:{version:1,cards}});controller.restore(saved);state=controller.getMutableState();$("#setup").hidden=true;$("#game").hidden=false;restoreUi();beginLoop();announce("Partita ripristinata.")};$("#discard-save").onclick=()=>{if(confirm("Eliminare la partita salvata e iniziarne una nuova?")){clearSaved();$("#resume-box").hidden=true}}}$("#start-game").onclick=startNewGame;$("#hammer").onclick=openVerdict;$("#roll-die").onclick=rollDie;$("#manual-die").onclick=()=>{state.criterion=randomCriterion();$("#die-result").textContent=`Criterio: ${state.criterion}`;announce(`Criterio: ${state.criterion}`);setTimeout(startDebate,700)};try{$("#mute-sounds").checked=localStorage.getItem("debate-mute")==="1";$ ("#mute-sounds").onchange=event=>localStorage.setItem("debate-mute",event.target.checked?"1":"0")}catch{}document.querySelectorAll("[data-winner]").forEach(button=>button.onclick=()=>award(button.dataset.winner));$("#play-again").onclick=resetToSetup;window.addEventListener("keydown",event=>{if(event.code==="Space"&&!event.repeat){if(document.activeElement?.tagName==="INPUT")return;if(state?.phase==="debate"){event.preventDefault();nextTurn()}}});document.addEventListener("visibilitychange",saveState);await Promise.all([loadCards(),loadCriteria()]);try{await openDb();await checkSaved()}catch{showError("Il salvataggio locale non è disponibile in questo browser.")}
 try { $("#mute-sounds").onchange = event => localStorage.setItem("debate-mute", event.target.checked ? "1" : "0"); } catch {}
+
+// Override the first prototype physics adapter with the corrected local full-screen table.
+createPhysics = async function () {
+  const canvas = $("#die-scene");
+  const [THREE, RAPIER] = await Promise.all([
+    import("https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js"),
+    import("https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/rapier.es.js")
+  ]);
+  await RAPIER.init();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 5.5, 8);
+  camera.lookAt(0, 0, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
+  const light = new THREE.DirectionalLight(0xffffff, 3);
+  light.position.set(3, 8, 4);
+  scene.add(light);
+
+  const table = new THREE.Mesh(
+    new THREE.BoxGeometry(18, 0.3, 14),
+    new THREE.MeshStandardMaterial({ color: 0x9f1117, roughness: 0.7 })
+  );
+  table.position.y = -1.4;
+  scene.add(table);
+
+  const die = new THREE.Group();
+  die.add(new THREE.Mesh(
+    new THREE.BoxGeometry(1.45, 1.45, 1.45),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 })
+  ));
+  const pipMaterial = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.35 });
+  const pipGeometry = new THREE.SphereGeometry(0.11, 12, 8);
+  const pipOffsets = [[-0.28, -0.28], [0, 0], [0.28, 0.28], [0.28, -0.28], [-0.28, 0.28], [-0.28, 0], [0.28, 0], [0, -0.28], [0, 0.28]];
+  const positions = { top: [0, 0.735, 0], bottom: [0, -0.735, 0], front: [0, 0, 0.735], back: [0, 0, -0.735], right: [0.735, 0, 0], left: [-0.735, 0, 0] };
+  const addPips = (face, count) => {
+    const [x, y, z] = positions[face];
+    for (let index = 0; index < count; index += 1) {
+      const pip = new THREE.Mesh(pipGeometry, pipMaterial);
+      if (face === "top" || face === "bottom") pip.position.set(pipOffsets[index][0], y, pipOffsets[index][1]);
+      else if (face === "front" || face === "back") pip.position.set(pipOffsets[index][0], pipOffsets[index][1], z);
+      else pip.position.set(x, pipOffsets[index][0], pipOffsets[index][1]);
+      die.add(pip);
+    }
+  };
+  [["top", 1], ["bottom", 6], ["front", 2], ["back", 5], ["right", 3], ["left", 4]].forEach(([face, count]) => addPips(face, count));
+  die.position.y = 2;
+  scene.add(die);
+
+  const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+  const tableBody = world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -1.55, 0));
+  world.createCollider(RAPIER.ColliderDesc.cuboid(9, 0.15, 7), tableBody);
+  const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(0, 2, 0).setCanSleep(true).setCcdEnabled(true));
+  world.createCollider(RAPIER.ColliderDesc.cuboid(0.72, 0.72, 0.72).setRestitution(0.45).setFriction(0.7), body);
+  const faceNormals = [new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -1)];
+  const resize = () => {
+    const width = canvas.clientWidth || window.innerWidth;
+    const height = canvas.clientHeight || window.innerHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height, false);
+  };
+  const frame = () => {
+    resize();
+    world.step();
+    const position = body.translation();
+    const rotation = body.rotation();
+    die.position.set(position.x, position.y, position.z);
+    die.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  };
+  window.addEventListener("resize", resize);
+  frame();
+  return {
+    roll(done) {
+      body.setTranslation({ x: (Math.random() - 0.5) * 3, y: 3.8, z: (Math.random() - 0.5) * 2 }, true);
+      body.setLinvel({ x: (Math.random() - 0.5) * 5, y: 4 + Math.random() * 3, z: (Math.random() - 0.5) * 5 }, true);
+      body.setAngvel({ x: 8 + Math.random() * 8, y: 8 + Math.random() * 8, z: 8 + Math.random() * 8 }, true);
+      const started = now();
+      const settle = () => {
+        const velocity = body.linvel();
+        const angular = body.angvel();
+        if (now() - started > 1200 && Math.hypot(velocity.x, velocity.y, velocity.z) < 0.12 && Math.hypot(angular.x, angular.y, angular.z) < 0.12) {
+          const rotation = body.rotation();
+          die.quaternion.set(rotation.x, rotation.y, rotation.z, rotation.w);
+          let best = 0;
+          let bestDot = -Infinity;
+          faceNormals.forEach((normal, index) => {
+            const dot = normal.clone().applyQuaternion(die.quaternion).dot(new THREE.Vector3(0, 1, 0));
+            if (dot > bestDot) { best = index; bestDot = dot; }
+          });
+          done(criteria[best]);
+          return;
+        }
+        requestAnimationFrame(settle);
+      };
+      settle();
+    }
+  };
+};
+
+const createFallbackPhysics = () => {
+  const canvas = $("#die-scene");
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas 2D non disponibile");
+  let width = 0;
+  let height = 0;
+  const resize = () => {
+    width = canvas.width = Math.floor(window.innerWidth * (window.devicePixelRatio || 1));
+    height = canvas.height = Math.floor(window.innerHeight * (window.devicePixelRatio || 1));
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
+    context.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+    width = window.innerWidth;
+    height = window.innerHeight;
+  };
+  const rotate = (point, angles) => {
+    let [x, y, z] = point;
+    const [sx, cx] = [Math.sin(angles.x), Math.cos(angles.x)];
+    const [sy, cy] = [Math.sin(angles.y), Math.cos(angles.y)];
+    const [sz, cz] = [Math.sin(angles.z), Math.cos(angles.z)];
+    [y, z] = [y * cx - z * sx, y * sx + z * cx];
+    [x, z] = [x * cy + z * sy, -x * sy + z * cy];
+    [x, y] = [x * cz - y * sz, x * sz + y * cz];
+    return [x, y, z];
+  };
+  const project = (point, center, angles, scale) => {
+    const [x, y, z] = rotate(point, angles);
+    const factor = 285 / (6 + z);
+    return [center.x + x * scale * factor, center.y - y * scale * factor];
+  };
+  const pipPatterns = {
+    1: [[0, 0]], 2: [[-1, 1], [1, -1]], 3: [[-1, 1], [0, 0], [1, -1]],
+    4: [[-1, 1], [1, 1], [-1, -1], [1, -1]], 5: [[-1, 1], [1, 1], [0, 0], [-1, -1], [1, -1]],
+    6: [[-1, 1], [-1, 0], [-1, -1], [1, 1], [1, 0], [1, -1]]
+  };
+  const faces = [
+    { vertices: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], count: 1, center: [0, 0, 1.03], u: [1, 0, 0], v: [0, 1, 0], color: "#f8f8f8" },
+    { vertices: [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]], count: 6, center: [0, 0, -1.03], u: [-1, 0, 0], v: [0, 1, 0], color: "#d8d8d8" },
+    { vertices: [[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]], count: 2, center: [0, 1.03, 0], u: [1, 0, 0], v: [0, 0, -1], color: "#ffffff" },
+    { vertices: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]], count: 5, center: [0, -1.03, 0], u: [1, 0, 0], v: [0, 0, 1], color: "#c2c2c2" },
+    { vertices: [[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]], count: 3, center: [1.03, 0, 0], u: [0, 0, -1], v: [0, 1, 0], color: "#e9e9e9" },
+    { vertices: [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]], count: 4, center: [-1.03, 0, 0], u: [0, 0, 1], v: [0, 1, 0], color: "#b0b0b0" }
+  ];
+  const drawDie = (center, angles, scale) => {
+    context.clearRect(0, 0, width, height);
+    const tableGradient = context.createRadialGradient(width * 0.5, height * 0.35, 40, width * 0.5, height * 0.5, height);
+    tableGradient.addColorStop(0, "#45171b");
+    tableGradient.addColorStop(0.65, "#170b0d");
+    tableGradient.addColorStop(1, "#050505");
+    context.fillStyle = tableGradient;
+    context.fillRect(0, 0, width, height);
+    context.fillStyle = "#9f1117";
+    context.globalAlpha = 0.22;
+    context.fillRect(0, height * 0.7, width, height * 0.3);
+    context.globalAlpha = 1;
+    context.strokeStyle = "#d71920";
+    context.globalAlpha = 0.15;
+    for (let line = 0; line < 10; line += 1) { context.beginPath(); context.moveTo(0, height * (0.72 + line * 0.035)); context.lineTo(width, height * (0.72 + line * 0.035)); context.stroke(); }
+    context.globalAlpha = 1;
+    context.fillStyle = "#000";
+    context.globalAlpha = 0.35;
+    context.beginPath();
+    context.ellipse(center.x, center.y + scale * 1.1, scale * 1.45, scale * 0.32, 0, 0, Math.PI * 2);
+    context.fill();
+    context.globalAlpha = 1;
+    const renderedFaces = faces.map(face => ({ face, points: face.vertices.map(point => project(point, center, angles, scale)), depth: face.vertices.reduce((sum, point) => sum + rotate(point, angles)[2], 0) / 4 })).sort((a, b) => a.depth - b.depth);
+    renderedFaces.forEach(({ face, points }) => {
+      context.beginPath();
+      points.forEach(([x, y], index) => index ? context.lineTo(x, y) : context.moveTo(x, y));
+      context.closePath();
+      context.fillStyle = face.color;
+      context.fill();
+      context.strokeStyle = "#111";
+      context.lineWidth = Math.max(2, scale * 0.035);
+      context.stroke();
+      context.fillStyle = "#111";
+      pipPatterns[face.count].forEach(([px, py]) => {
+        const point = [face.center[0] + face.u[0] * px * 0.42 + face.v[0] * py * 0.42, face.center[1] + face.u[1] * px * 0.42 + face.v[1] * py * 0.42, face.center[2] + face.u[2] * px * 0.42 + face.v[2] * py * 0.42];
+        const [x, y] = project(point, center, angles, scale);
+        context.beginPath();
+        context.arc(x, y, Math.max(4, scale * 0.11), 0, Math.PI * 2);
+        context.fill();
+      });
+    });
+  };
+  resize();
+  window.addEventListener("resize", resize);
+  return {
+    roll(done) {
+      const start = performance.now();
+      let last = start;
+      let heightAboveTable = Math.max(160, height * 0.25);
+      let verticalSpeed = -900;
+      let horizontal = (Math.random() - 0.5) * width * 0.35;
+      let horizontalSpeed = (Math.random() - 0.5) * 520;
+      const angles = { x: Math.random() * 6, y: Math.random() * 6, z: Math.random() * 6 };
+      const angular = { x: 8 + Math.random() * 5, y: 8 + Math.random() * 5, z: 8 + Math.random() * 5 };
+      const animate = current => {
+        const delta = Math.min(0.035, (current - last) / 1000);
+        last = current;
+        verticalSpeed += 1900 * delta;
+        heightAboveTable += verticalSpeed * delta;
+        horizontal += horizontalSpeed * delta;
+        horizontalSpeed *= 0.985;
+        angles.x += angular.x * delta;
+        angles.y += angular.y * delta;
+        angles.z += angular.z * delta;
+        if (heightAboveTable <= 0) {
+          heightAboveTable = 0;
+          if (Math.abs(verticalSpeed) > 130) verticalSpeed *= -0.52;
+          else verticalSpeed = 0;
+          horizontalSpeed *= 0.72;
+        }
+        const center = { x: width / 2 + horizontal, y: height * 0.68 - heightAboveTable };
+        drawDie(center, angles, Math.min(110, Math.max(58, width * 0.075)));
+        if (current - start > 2400 && heightAboveTable === 0 && Math.abs(verticalSpeed) < 1) {
+          done(criteria[Math.floor(Math.random() * criteria.length)]);
+          return;
+        }
+        requestAnimationFrame(animate);
+      };
+      drawDie({ x: width / 2, y: height * 0.68 - heightAboveTable }, angles, Math.min(110, Math.max(58, width * 0.075)));
+      requestAnimationFrame(animate);
+    }
+  };
+};
+
+rollDie = async function () {
+  try {
+    if (!physics) {
+      try { physics = await createPhysics(); }
+      catch { physics = createFallbackPhysics(); }
+    }
+    physics.roll(result => {
+      state.criterion = result;
+      $("#die-result").textContent = `Criterio: ${result}`;
+      announce(`Criterio: ${result}`);
+      setTimeout(startDebate, 900);
+    });
+  } catch (error) {
+    $("#die-result").textContent = `Dado non disponibile: ${error.message}`;
+    showError("Il browser non riesce a disegnare il dado.");
+  }
+};
+
+resetToSetup = () => {
+  stopLoop();
+  $("#finish").hidden = true;
+  $("#verdict").hidden = true;
+  $("#die-stage").hidden = true;
+  $("#game").hidden = true;
+  $("#setup").hidden = false;
+  document.body.dataset.activeTeam = "";
+  state = null;
+  controller = null;
+  clearSaved();
+  checkSaved();
+};
+restoreUi = () => {
+  if (state.phase === "die") { render(); rollDie(); }
+  else if (state.phase === "verdict") { $("#verdict").hidden = false; render(); }
+  else if (state.phase === "finished") showFinish();
+  else if (state.phase === "score") { state.phase = "reveal"; nextCard(); }
+  else render();
+};
 </script>
 </body>
 </html>
