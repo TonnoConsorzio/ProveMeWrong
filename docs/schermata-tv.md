@@ -1,6 +1,6 @@
 # Schermata TV della beta
 
-La home mostra Italiano in alto a sinistra e Inglese come lingua futura. Il mazzo a sinistra contiene 103 temi, raggruppati per area e sottotema; passando su una carta la si legge nell’anteprima a destra. L’anteprima pesca anche temi a rotazione. Le impostazioni consentono di scegliere durata della ricerca e punti per vincere.
+La home usa lo schermo intero: le bandiere sono in alto a destra; al centro si impostano i minuti di ricerca e i punti per vincere e si avvia la partita. Testi, campi e pulsante crescono con le dimensioni dello schermo per restare leggibili sulla TV.
 
 La plancia riprende il mockup visto in Zen. Gandhi ha la card rossa a sinistra, Hitler la card antracite a destra. Il numero occupa quasi tutta la card e il ritratto bianco sta sotto. La carta centrale ha un fondo bianco grigiastro e testo nero. Il fondo della plancia è verde acqua molto chiaro. Gli spazi si adattano agli schermi piccoli e alle TV.
 
