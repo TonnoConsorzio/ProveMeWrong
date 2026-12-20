@@ -16,35 +16,38 @@ const drawnCard = $("#drawn-card");
 const archives = [...document.querySelectorAll(".archive")];
 const scoreButtons = [...document.querySelectorAll(".score")];
 const hammerMeters = [...document.querySelectorAll(".hammer-meter")];
+const homeDeck = $("#home-deck");
+const homeTopic = $("#home-topic");
 let match;
 let pendingSave = null;
 let pinnedCard = null;
 let wakeup;
+let homeDealTimer;
+let homeTopicIndex = -1;
 let audio;
 let soundOn = true;
 
 for (const side of dieFaces) {
   const face = document.createElement("span");
   face.className = "face";
-  face.append(outlineIcon(debateCriteria[side.criterion].icon));
+  face.textContent = debateCriteria[side.criterion].icon;
   $("#cube").append(face);
 }
 
-function outlineIcon(name) {
-  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.classList.add("outline-icon");
-  icon.setAttribute("viewBox", "0 0 48 48");
+function gavelIcon() {
+  const icon = document.createElement("img");
+  icon.className = "gavel-icon";
+  icon.src = "assets/gavel.svg";
+  icon.alt = "";
   icon.setAttribute("aria-hidden", "true");
-  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-  use.setAttribute("href", "#icon-" + name);
-  icon.append(use);
+  icon.draggable = false;
   return icon;
 }
 
 function renderTopic(topic, criterion) {
   topicCard.querySelector(".topic-text").textContent = topic;
   const use = topicCard.querySelector(".topic-criterion use");
-  use.setAttribute("href", "#icon-" + debateCriteria[criterion].icon);
+  use.setAttribute("href", "#icon-" + debateCriteria[criterion].outline);
   topicCard.querySelector(".topic-criterion").setAttribute("aria-label", debateCriteria[criterion].label);
 }
 
@@ -114,6 +117,94 @@ function shuffledTopics() {
   return deck;
 }
 
+function showHomeTopic(index) {
+  homeTopicIndex = index;
+  const topic = topics[index];
+  homeTopic.textContent = topic;
+  homeTopic.classList.remove("dealing");
+  void homeTopic.offsetWidth;
+  homeTopic.classList.add("dealing");
+  for (const card of homeDeck.querySelectorAll(".home-topic-choice")) {
+    card.setAttribute("aria-pressed", Number(card.dataset.topic) === index);
+  }
+}
+
+function drawHomeTopic() {
+  if (topics.length < 2) return;
+  let next = Math.floor(Math.random() * topics.length);
+  if (next === homeTopicIndex) next = (next + 1) % topics.length;
+  showHomeTopic(next);
+}
+
+function renderHomeDeck() {
+  $("#home-topic-count").textContent = topics.length + (topics.length === 1 ? " tema" : " temi");
+  $(".deck-stack b").textContent = topics.length;
+  const grouped = new Map();
+  topicCards.forEach(([id, category, subcategory, text], index) => {
+    if (!grouped.has(category)) grouped.set(category, new Map());
+    const subtopics = grouped.get(category);
+    if (!subtopics.has(subcategory)) subtopics.set(subcategory, []);
+    subtopics.get(subcategory).push({ id, text, index });
+  });
+  homeDeck.replaceChildren(...[...grouped].map(([category, subtopics]) => {
+    const group = document.createElement("details");
+    group.className = "topic-category";
+    const heading = document.createElement("summary");
+    const count = [...subtopics.values()].reduce((total, items) => total + items.length, 0);
+    heading.textContent = topicCategoryNames[category] + " · " + count;
+    group.append(heading);
+    for (const [subcategory, items] of subtopics) {
+      const subgroup = document.createElement("details");
+      subgroup.className = "topic-subcategory";
+      const subheading = document.createElement("summary");
+      subheading.textContent = topicSubcategoryNames[subcategory] + " · " + items.length;
+      subgroup.append(subheading);
+      for (const item of items) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "home-topic-choice";
+        card.dataset.topic = item.index;
+        card.dataset.id = item.id;
+        card.setAttribute("aria-pressed", "false");
+        const number = document.createElement("small");
+        number.className = "home-topic-number";
+        number.textContent = item.id;
+        const text = document.createElement("span");
+        text.textContent = item.text;
+        card.append(number, text);
+        card.addEventListener("pointerenter", () => showHomeTopic(item.index));
+        card.addEventListener("focus", () => showHomeTopic(item.index));
+        card.addEventListener("click", () => showHomeTopic(item.index));
+        subgroup.append(card);
+      }
+      group.append(subgroup);
+    }
+    return group;
+  }));
+}
+
+function runHomeDeal() {
+  clearInterval(homeDealTimer);
+  homeDealTimer = setInterval(drawHomeTopic, 3900);
+}
+
+renderHomeDeck();
+drawHomeTopic();
+runHomeDeal();
+
+$("#deck-toggle").addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  const opening = button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", opening);
+  button.setAttribute("aria-label", opening ? "Chiudi il mazzo" : "Apri il mazzo");
+  homeDeck.hidden = !opening;
+  if (opening) {
+    clearInterval(homeDealTimer);
+  } else {
+    runHomeDeal();
+  }
+});
+
 function wait(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
@@ -167,6 +258,7 @@ function applause() {
 
 function startMatch() {
   if (!$("#settings").reportValidity()) return;
+  clearInterval(homeDealTimer);
   enableAudio();
   const settings = new FormData($("#settings"));
   match = {
@@ -175,6 +267,7 @@ function startMatch() {
     research: Number(settings.get("research")) * 60,
     target: Number(settings.get("target")),
     deck: shuffledTopics(),
+    recentSubcategories: [],
     rounds: [],
     hammers: { gandhi: { hits: 0, deducted: 0 }, hitler: { hits: 0, deducted: 0 } },
     soundOn,
@@ -225,7 +318,7 @@ async function roll(active, face) {
   await pauseForMotion(200);
   if (match !== active) return;
   diceScene.hidden = true;
-  $(".criterion-icon").replaceChildren(outlineIcon(criterion.icon));
+  $(".criterion-icon").textContent = criterion.icon;
   $("#criterion-title").textContent = criterion.label;
   $("#criterion-detail").textContent = criterion.detail;
   criterionCard.hidden = false;
@@ -236,12 +329,20 @@ async function roll(active, face) {
 }
 
 function nextRound() {
-  const previous = match.current?.topic;
+  topicCard.classList.remove("criterion-landed");
+  match.recentSubcategories ??= [];
   if (!match.deck.length) {
     match.deck = shuffledTopics();
-    if (match.deck.at(-1) === previous) match.deck.unshift(match.deck.pop());
   }
-  match.current = { topic: match.deck.pop(), face: drawDieFace() };
+  const recent = new Set(match.recentSubcategories.slice(-4));
+  const available = match.deck.filter((topic) => !recent.has(topicMetadata.get(topic)?.subcategory ?? "legacy:" + topic));
+  const candidates = available.length ? available : match.deck;
+  const topic = candidates[Math.floor(Math.random() * candidates.length)];
+  match.deck.splice(match.deck.indexOf(topic), 1);
+  const subcategory = topicMetadata.get(topic)?.subcategory ?? "legacy:" + topic;
+  match.recentSubcategories.push(subcategory);
+  match.recentSubcategories = match.recentSubcategories.slice(-4);
+  match.current = { topic, face: drawDieFace() };
   setMatchPhase("intro");
   playIntro(match);
 }
@@ -272,7 +373,8 @@ async function playIntro(active) {
     drawnCard.getAnimations().forEach((animation) => animation.cancel());
   }
   deckView.hidden = true;
-  renderTopic(active.current.topic, dieFaces[active.current.face].criterion);
+  const criterion = dieFaces[active.current.face].criterion;
+  renderTopic(active.current.topic, criterion);
   topicCard.hidden = false;
   if (!reduceMotion.matches) {
     await animate(topicCard, [
@@ -281,11 +383,36 @@ async function playIntro(active) {
     ], { duration: 450, easing: "cubic-bezier(.15,.8,.2,1)" });
   }
   if (match !== active) return;
+  await flyCriterion(active, criterion);
+  if (match !== active) return;
   const readingTime = Math.min(5200, Math.max(2400, active.current.topic.length * 38));
   match.deadline = Date.now() + readingTime;
   setMatchPhase("reading");
   announce("Tema: " + match.current.topic);
   scheduleReading();
+}
+
+async function flyCriterion(active, criterion) {
+  const flight = $("#criterion-flight");
+  const target = topicCard.querySelector(".topic-criterion").getBoundingClientRect();
+  const stage = $(".stage").getBoundingClientRect();
+  const fromX = stage.left + stage.width / 2 - 27;
+  const fromY = stage.top + stage.height / 2 - 27;
+  const toX = target.left + target.width / 2 - 27;
+  const toY = target.top + target.height / 2 - 27;
+  flight.textContent = debateCriteria[criterion].icon;
+  flight.hidden = false;
+  topicCard.classList.add("criterion-landed");
+  if (reduceMotion.matches) {
+    flight.hidden = true;
+    return;
+  }
+  await animate(flight, [
+    { transform: `translate(${fromX}px, ${fromY}px) scale(2.25)`, filter: "grayscale(0)", opacity: 1, offset: 0 },
+    { transform: `translate(${fromX + (toX - fromX) * .75}px, ${fromY + (toY - fromY) * .75}px) scale(.9)`, filter: "grayscale(.45)", opacity: 1, offset: .78 },
+    { transform: `translate(${toX}px, ${toY}px) scale(.62)`, filter: "grayscale(1)", opacity: 0, offset: 1 },
+  ], { duration: 720, easing: "cubic-bezier(.2,.72,.24,1)" });
+  if (match === active) flight.hidden = true;
 }
 
 function scheduleReading() {
@@ -370,7 +497,7 @@ function renderHammers() {
     const impact = meter.dataset.impact === "true";
     const count = impact ? 3 : (match.hammers?.[team]?.hits ?? 0);
     const earned = Array.from({ length: count }, () => {
-      const icon = outlineIcon("hammer");
+      const icon = gavelIcon();
       icon.classList.add("hammer-earned");
       return icon;
     });
@@ -379,7 +506,7 @@ function renderHammers() {
     button.className = "hammer-next";
     button.disabled = impact;
     button.setAttribute("aria-label", "Assegna il colpo di martello " + (count + 1) + " a " + teamNames[team]);
-    button.append(outlineIcon("hammer"));
+    button.append(gavelIcon());
     meter.replaceChildren(...earned, button);
     meter.hidden = match.phase !== "debate";
     button.addEventListener("click", () => addHammer(team, meter));
@@ -605,7 +732,7 @@ function restore(saved) {
   pendingSave = null;
   resume.hidden = true;
   closeArchive();
-  for (const element of [deckView, criterionCard, diceScene, countdown, topicCard]) element.hidden = true;
+  for (const element of [deckView, criterionCard, diceScene, countdown, topicCard, $("#criterion-flight")]) element.hidden = true;
   for (const element of board.querySelectorAll(".card-in-flight")) element.remove();
   for (const element of [topicCard, countdown, drawnCard, $("#cube"), $(".dice-travel"), $(".dice-shadow")]) {
     element.getAnimations().forEach((animation) => animation.cancel());
@@ -613,7 +740,10 @@ function restore(saved) {
   setup.hidden = false;
   finish.hidden = true;
   board.hidden = true;
-  if (!match) return;
+  if (!match) {
+    runHomeDeal();
+    return;
+  }
   $("#research").value = match.research / 60;
   $("#target").value = match.target;
   soundOn = match.soundOn !== false;
@@ -647,6 +777,7 @@ function offerResume(saved) {
     restore(null);
     return;
   }
+  clearInterval(homeDealTimer);
   pendingSave = saved;
   const states = {
     intro: "Inizio del round",
@@ -737,6 +868,7 @@ $("#change-settings").addEventListener("click", () => {
   saveMatch();
   finish.hidden = true;
   setup.hidden = false;
+  runHomeDeal();
   $("#research").focus();
 });
 $(".sound-toggle").addEventListener("click", (event) => {

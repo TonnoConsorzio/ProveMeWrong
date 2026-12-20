@@ -7,7 +7,7 @@ Un sito statico pubblicabile su GitHub Pages e usabile come plancia su un solo c
 ## Implementazione della beta
 
 - HTML, CSS e JavaScript del browser, senza backend.
-- Temi originali locali, mescolati all’avvio della partita. I percorsi relativi permettono di aprire il file HTML direttamente dal disco.
+- 103 temi in italiano, raggruppati in nove aree e sottocategorie, mescolati all’avvio della partita. Un tema non ripete le sottocategorie uscite nei quattro round precedenti. I percorsi relativi permettono di aprire il file HTML direttamente dal disco.
 - Uno snapshot con versione in `localStorage` conserva impostazioni, mazzo, carta corrente, fase, scadenze e sentenze. I dati restano nel profilo e nell’indirizzo usati per giocare.
 - I colpi di martello e i punti sottratti sono nello stesso snapshot; il punteggio mostrato è netto e non scende sotto zero.
 - Il conto alla rovescia deriva da una scadenza assoluta. Il browser aggiorna la cifra ogni secondo e salva solo i cambi di stato. Il punto viene scritto prima dell’animazione, così il ripristino non lo duplica.
@@ -19,9 +19,10 @@ Un sito statico pubblicabile su GitHub Pages e usabile come plancia su un solo c
 
 - [index.html](../index.html) è l’ingresso della beta, anche su GitHub Pages.
 - [src/game.js](../src/game.js) gestisce fasi e interfaccia. [src/game.css](../src/game.css) definisce layout e animazioni.
-- [src/debate-data.js](../src/debate-data.js) contiene temi originali, criteri e facce grafiche. Il sorteggio sceglie prima il criterio.
+- La home sfoglia i temi in [src/topic-data.js](../src/topic-data.js); il dado mostra emoji a colori e la carta del round riceve un simbolo outline animato.
+- [src/debate-data.js](../src/debate-data.js) contiene criteri e facce grafiche. Il sorteggio sceglie prima il criterio.
 - [src/saved-game.js](../src/saved-game.js) convalida i salvataggi e gestisce il trasferimento dal vecchio ingresso.
-- [assets](../assets/) contiene la favicon.
+- [assets](../assets/) contiene la favicon e il martelletto Lucide con la sua licenza.
 - Il [vecchio ingresso](../prototype/ui/index.html) porta alla radice. Se era stato aperto come file locale, può trasferire un salvataggio quando la radice non ne ha già uno.
 
 ## Limiti
