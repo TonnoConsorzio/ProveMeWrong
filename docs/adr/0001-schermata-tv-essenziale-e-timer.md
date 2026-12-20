@@ -1,6 +1,6 @@
 # ADR-0001: schermata TV essenziale e timer
 
-- **Stato:** accettato come direzione del prototipo
+- **Stato:** aggiornato dall’[ADR-0002 per sentenza e timer](0002-sentenza-e-archivio.md)
 - **Data:** 2026-12-18
 
 ## Decisione

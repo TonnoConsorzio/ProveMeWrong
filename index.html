@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eefaf8">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="description" content="Prove Me Wrong, un party game di dibattito per due squadre.">
+  <title>Prove Me Wrong</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="src/game.css">
+  <script defer src="src/debate-data.js"></script>
+  <script defer src="src/saved-game.js"></script>
+  <script defer src="src/game.js"></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-humor" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15 20h5m8 0h5M15 28c2 6 6 9 9 9s7-3 9-9M11 13l4 3m22-3-4 3"/></symbol>
+    <symbol id="icon-reasoning" viewBox="0 0 48 48"><path d="m4 17 20-10 20 10-20 10L4 17Z M12 21v11c7 6 17 6 24 0V21M6 18v12m0 0-3 7h6l-3-7Z"/></symbol>
+    <symbol id="icon-speech" viewBox="0 0 48 48"><circle cx="24" cy="12" r="7"/><path d="M17 21 5 16v9l14 8v10m12-22 12-5v9l-14 8v10m-5-13v13"/></symbol>
+    <symbol id="icon-speed" viewBox="0 0 48 48"><circle cx="27" cy="25" r="17"/><path d="M27 15v11l8 5M3 16h12M1 23h10M4 30h11m12-26v4"/></symbol>
+    <symbol id="icon-free" viewBox="0 0 48 48"><path d="M9 35 5 42l11-3c3 2 6 3 10 3 11 0 19-8 19-18S37 6 26 6 7 14 7 24c0 4 1 8 2 11Z"/><path d="M17 20h.1m9-.1h.1m8 .1h.1M16 28c3 4 6 5 10 5s7-1 10-5"/></symbol>
+    <symbol id="icon-hammer" viewBox="0 0 24 24"><path d="m14 4 6 6m-8-8 8 8-3 3-8-8m3 5L4 20m-2 2 3-3m8-11 3-3"/></symbol>
+  </svg>
+  <main>
+    <section id="setup" class="menu">
+      <div class="lobby">
+        <h1>Prove Me<br><em>Wrong!</em></h1>
+        <form id="settings">
+          <label for="research">Ricerca (minuti)</label>
+          <input id="research" name="research" type="number" inputmode="numeric" min="0" max="120" step="1" value="5" required>
+          <label for="target">Punti per vincere</label>
+          <input id="target" name="target" type="number" inputmode="numeric" min="1" max="99" step="1" value="5" required>
+          <button class="button primary" type="submit">Inizia partita</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="resume" class="menu resume-screen" aria-labelledby="resume-title" hidden>
+      <div class="resume-card">
+        <p id="resume-phase" class="saved-state"></p>
+        <h2 id="resume-title">Partita salvata</h2>
+        <div class="match-score" aria-label="Punteggio salvato">
+          <div class="match-team" data-team="gandhi"><strong id="resume-gandhi">0</strong><span>Gandhi</span></div>
+          <div class="match-team" data-team="hitler"><strong id="resume-hitler">0</strong><span>Hitler</span></div>
+        </div>
+        <button class="button primary" id="resume-match" type="button">Continua partita</button>
+        <button class="reset-button" id="reset-match" type="button">Resetta partita</button>
+      </div>
+    </section>
+
+    <section id="board" class="board" data-phase="roll" aria-label="Plancia" aria-keyshortcuts="Space" hidden>
+      <div class="team team-gandhi">
+        <button class="score" data-team="gandhi" type="button" aria-label="Assegna il punto a Gandhi" disabled>
+          <span class="digit">0</span>
+        </button>
+      </div>
+      <div class="team team-hitler">
+        <button class="score" data-team="hitler" type="button" aria-label="Assegna il punto a Hitler" disabled>
+          <span class="digit">0</span>
+        </button>
+      </div>
+      <svg class="portrait portrait-gandhi" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 24c-4-3-6 2-3 6l4 2c2 6 6 10 11 10s9-4 11-10l4-2c3-4 1-9-3-6V17a12 12 0 0 0-24 0zM17 33q7-4 14 0m-9 4h4"/>
+        <circle cx="18" cy="24" r="5"/><circle cx="30" cy="24" r="5"/><path d="M23 24h2m-11 0h-3m23 0h3m-23 20 4-5m16 5-4-5"/>
+      </svg>
+      <svg class="portrait portrait-hitler" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 25v-9a12 12 0 0 1 24 0v9m-24 0c-5-3-6 5 1 7 2 6 6 10 11 10s9-4 11-10c7-2 6-10 1-7M12 19c6 0 13-5 17-11 0 5 3 8 7 10M17 24h2m10 0h2m-9 12h4"/>
+        <path d="M22 30h4v2h-4z" fill="currentColor"/><path d="m17 43 7 3 7-3"/>
+      </svg>
+      <aside class="archive archive-gandhi" data-team="gandhi" aria-label="Carte vinte da Gandhi" hidden>
+        <div class="archive-tabs"></div>
+        <div class="archive-card" id="archive-gandhi-card" hidden><p></p></div>
+      </aside>
+      <aside class="archive archive-hitler" data-team="hitler" aria-label="Carte vinte da Hitler" hidden>
+        <div class="archive-tabs"></div>
+        <div class="archive-card" id="archive-hitler-card" hidden><p></p></div>
+      </aside>
+      <div class="hammer-meter hammer-gandhi" data-team="gandhi" role="group" aria-label="Colpi di martello di Gandhi" hidden></div>
+      <div class="hammer-meter hammer-hitler" data-team="hitler" role="group" aria-label="Colpi di martello di Hitler" hidden></div>
+
+      <div class="stage">
+        <div class="dice-scene" id="dice-scene" aria-hidden="true" hidden>
+          <div class="dice-shadow"></div>
+          <div class="dice-travel"><div class="cube" id="cube"></div></div>
+        </div>
+        <div class="criterion" id="criterion" hidden>
+          <span class="criterion-icon" aria-hidden="true"></span>
+          <p id="criterion-title"></p>
+          <p id="criterion-detail"></p>
+        </div>
+        <div class="deck" id="deck" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i id="drawn-card"></i></div>
+        <div class="round">
+          <div class="research" id="countdown" hidden>
+            <div>Ricerca</div>
+            <time id="clock">05:00</time>
+          </div>
+          <article class="topic" id="topic" hidden>
+            <span class="topic-text"></span>
+            <svg class="topic-criterion outline-icon" aria-hidden="true" viewBox="0 0 48 48"><use></use></svg>
+          </article>
+        </div>
+      </div>
+      <button class="sound-toggle" type="button" aria-label="Suoni" aria-pressed="true" title="Suoni">♪</button>
+    </section>
+
+    <section id="finish" class="menu finish-screen" hidden aria-labelledby="winner">
+      <div class="results">
+        <div class="result-summary">
+          <h2 id="winner" tabindex="-1"></h2>
+          <div id="final-score" class="match-score" aria-label="Punteggio finale">
+            <div class="match-team" data-team="gandhi"><strong id="final-gandhi">0</strong><span>Gandhi</span></div>
+            <div class="match-team" data-team="hitler"><strong id="final-hitler">0</strong><span>Hitler</span></div>
+          </div>
+          <div class="actions">
+            <button class="button primary" id="replay" type="button">Rigioca</button>
+            <button class="button" id="change-settings" type="button">Cambia impostazioni</button>
+          </div>
+        </div>
+        <div class="recap">
+          <dl class="stats" id="stats"></dl>
+          <h3>Carte assegnate</h3>
+          <ol class="round-list" id="round-list"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p id="storage-notice" class="storage-notice" role="status" hidden></p>
+  <p class="sr" id="announce" role="status"></p>
+</body>
+</html>

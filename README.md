@@ -1,33 +1,18 @@
-# Dibattito Digitale — progetto esplorativo
+# Prove Me Wrong
 
-> Nome di lavoro non ufficiale. Plancia statica per giocare nella stessa stanza da un computer collegato a una TV.
+Party game di dibattito per due squadre e un giudice. La [beta](index.html) si può aprire su un computer collegato a una TV.
 
-## Stato
+Digita i minuti per la ricerca e i punti per vincere. Con 0 minuti si passa dalla lettura della carta direttamente al dibattito. Premi **Spazio** per passare il turno. Il dibattito dura finché il giudice clicca il punteggio della squadra vincente. I numeri accanto al punteggio aprono le carte vinte da quella squadra, a partire da 1.
 
-Progetto in fase di regolamento e prototipo. Il gioco originale è già distribuito; questo sito non è una replica del mazzo e non contiene carte ufficiali.
+Durante il dibattito si può assegnare un colpo di martello a ciascuna squadra cliccando l’icona in basso. Al terzo colpo la squadra perde un punto e il conteggio riparte; il punteggio non scende sotto zero. Il punteggio è netto, mentre l’archivio conserva tutte le carte assegnate.
 
-## Prototipo
+La partita si salva sul dispositivo a ogni cambio di fase e a ogni punto. Dopo un ricaricamento o una riapertura nello stesso browser, scegli **Continua partita** o **Resetta partita**. Il timer di ricerca conserva la sua scadenza. Resetta partita cancella il salvataggio e torna alle impostazioni. Per recuperare una partita già avviata dal vecchio file locale, apri una volta il [vecchio indirizzo](prototype/ui/index.html).
 
-Apri [prototype/ui/index.html](prototype/ui/index.html). Imposta soltanto il timer del dibattito, se lo vuoi: la fase di ricerca dura sempre cinque minuti e parte da sola quando viene estratto il tema.
+Il workflow `.github/workflows/pages.yml` pubblica la beta statica su GitHub Pages quando cambia `main`; si può avviare anche da **Actions → Deploy GitHub Pages → Run workflow**. Per attivarlo una volta, in **Settings → Pages → Build and deployment → Source** seleziona **GitHub Actions**. [Documentazione GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-Durante la partita si vedono solo i punteggi agli angoli, la carta o il timer e, quando serve, il martelletto. La schermata finale mostra il vincitore e l'elenco dei temi assegnati.
-
-## Documenti
-
-- [Ricerca sul regolamento e riferimenti](docs/ricerca-regolamento-e-riferimenti.md)
-- [Bozza di regolamento digitale](docs/regolamento-digitale.md)
-- [Decisioni aperte](docs/decisioni-di-gioco.md)
-- [Ipotesi di architettura](docs/architettura.md)
-- [Specifiche del prototipo TV](docs/prototipo-visivo.md)
-
-## Direzione tecnica
-
-HTML, CSS e JavaScript statici, senza server e senza sincronizzazione fra dispositivi. JSON resta la prima ipotesi per eventuali temi originali; XML serve solo se emerge un requisito concreto.
-
-## Avvio
-
-Apri il file HTML del prototipo nel browser. Lo stato dura solo nella scheda aperta; non è il gioco completo e non va ancora pubblicato come versione finale.
-
-## Contenuti
-
-I temi del prototipo sono esempi scritti apposta. Prima di pubblicare carte, illustrazioni o marchi ufficiali vanno chiariti i diritti e l'eventuale autorizzazione del titolare.
+- [Regolamento digitale](docs/regolamento-digitale.md)
+- [Guida alla schermata](docs/schermata-tv.md)
+- [Ricerca sul lancio del dado](docs/ricerca-sequenza-dado.md)
+- [Verifica dei criteri e delle regole di condotta](docs/ricerca-dado-e-condotta.md)
+- [Specifiche dei colpi di martello](.scratch/condotta/spec.md)
+- [Specifica e ticket locali](.scratch/gameplay-tv/spec.md)
