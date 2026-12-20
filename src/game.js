@@ -16,14 +16,10 @@ const drawnCard = $("#drawn-card");
 const archives = [...document.querySelectorAll(".archive")];
 const scoreButtons = [...document.querySelectorAll(".score")];
 const hammerMeters = [...document.querySelectorAll(".hammer-meter")];
-const homeDeck = $("#home-deck");
-const homeTopic = $("#home-topic");
 let match;
 let pendingSave = null;
 let pinnedCard = null;
 let wakeup;
-let homeDealTimer;
-let homeTopicIndex = -1;
 let audio;
 let soundOn = true;
 
@@ -117,94 +113,6 @@ function shuffledTopics() {
   return deck;
 }
 
-function showHomeTopic(index) {
-  homeTopicIndex = index;
-  const topic = topics[index];
-  homeTopic.textContent = topic;
-  homeTopic.classList.remove("dealing");
-  void homeTopic.offsetWidth;
-  homeTopic.classList.add("dealing");
-  for (const card of homeDeck.querySelectorAll(".home-topic-choice")) {
-    card.setAttribute("aria-pressed", Number(card.dataset.topic) === index);
-  }
-}
-
-function drawHomeTopic() {
-  if (topics.length < 2) return;
-  let next = Math.floor(Math.random() * topics.length);
-  if (next === homeTopicIndex) next = (next + 1) % topics.length;
-  showHomeTopic(next);
-}
-
-function renderHomeDeck() {
-  $("#home-topic-count").textContent = topics.length + (topics.length === 1 ? " tema" : " temi");
-  $(".deck-stack b").textContent = topics.length;
-  const grouped = new Map();
-  topicCards.forEach(([id, category, subcategory, text], index) => {
-    if (!grouped.has(category)) grouped.set(category, new Map());
-    const subtopics = grouped.get(category);
-    if (!subtopics.has(subcategory)) subtopics.set(subcategory, []);
-    subtopics.get(subcategory).push({ id, text, index });
-  });
-  homeDeck.replaceChildren(...[...grouped].map(([category, subtopics]) => {
-    const group = document.createElement("details");
-    group.className = "topic-category";
-    const heading = document.createElement("summary");
-    const count = [...subtopics.values()].reduce((total, items) => total + items.length, 0);
-    heading.textContent = topicCategoryNames[category] + " · " + count;
-    group.append(heading);
-    for (const [subcategory, items] of subtopics) {
-      const subgroup = document.createElement("details");
-      subgroup.className = "topic-subcategory";
-      const subheading = document.createElement("summary");
-      subheading.textContent = topicSubcategoryNames[subcategory] + " · " + items.length;
-      subgroup.append(subheading);
-      for (const item of items) {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "home-topic-choice";
-        card.dataset.topic = item.index;
-        card.dataset.id = item.id;
-        card.setAttribute("aria-pressed", "false");
-        const number = document.createElement("small");
-        number.className = "home-topic-number";
-        number.textContent = item.id;
-        const text = document.createElement("span");
-        text.textContent = item.text;
-        card.append(number, text);
-        card.addEventListener("pointerenter", () => showHomeTopic(item.index));
-        card.addEventListener("focus", () => showHomeTopic(item.index));
-        card.addEventListener("click", () => showHomeTopic(item.index));
-        subgroup.append(card);
-      }
-      group.append(subgroup);
-    }
-    return group;
-  }));
-}
-
-function runHomeDeal() {
-  clearInterval(homeDealTimer);
-  homeDealTimer = setInterval(drawHomeTopic, 3900);
-}
-
-renderHomeDeck();
-drawHomeTopic();
-runHomeDeal();
-
-$("#deck-toggle").addEventListener("click", (event) => {
-  const button = event.currentTarget;
-  const opening = button.getAttribute("aria-expanded") !== "true";
-  button.setAttribute("aria-expanded", opening);
-  button.setAttribute("aria-label", opening ? "Chiudi il mazzo" : "Apri il mazzo");
-  homeDeck.hidden = !opening;
-  if (opening) {
-    clearInterval(homeDealTimer);
-  } else {
-    runHomeDeal();
-  }
-});
-
 function wait(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
@@ -258,7 +166,6 @@ function applause() {
 
 function startMatch() {
   if (!$("#settings").reportValidity()) return;
-  clearInterval(homeDealTimer);
   enableAudio();
   const settings = new FormData($("#settings"));
   match = {
@@ -741,7 +648,6 @@ function restore(saved) {
   finish.hidden = true;
   board.hidden = true;
   if (!match) {
-    runHomeDeal();
     return;
   }
   $("#research").value = match.research / 60;
@@ -777,7 +683,6 @@ function offerResume(saved) {
     restore(null);
     return;
   }
-  clearInterval(homeDealTimer);
   pendingSave = saved;
   const states = {
     intro: "Inizio del round",
@@ -868,7 +773,6 @@ $("#change-settings").addEventListener("click", () => {
   saveMatch();
   finish.hidden = true;
   setup.hidden = false;
-  runHomeDeal();
   $("#research").focus();
 });
 $(".sound-toggle").addEventListener("click", (event) => {

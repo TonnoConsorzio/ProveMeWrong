@@ -19,7 +19,7 @@
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="icon-humor" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15 20h5m8 0h5M15 28c2 6 6 9 9 9s7-3 9-9M11 13l4 3m22-3-4 3"/></symbol>
     <symbol id="icon-reasoning" viewBox="0 0 48 48"><path d="M24 7v32M10 13h28M24 7l-4 6m4-6 4 6M10 13 3 29h14L10 13Zm28 0-7 16h14l-7-16ZM18 40h12"/></symbol>
-    <symbol id="icon-speech" viewBox="0 0 48 48"><path d="m5 20 24-9v26L5 28V20Zm24-5 8-5v28l-8-5M10 30l4 11h8l-5-8m19-18 6-5m-6 25 6 5"/></symbol>
+    <symbol id="icon-speech" viewBox="0 0 48 48"><path d="M5 19v10h6l22 10V9L11 19H5Zm6 0v10m5 3 3 11h8l-5-8m17-18 6-5m-6 15h7m-7 10 6 5"/></symbol>
     <symbol id="icon-speed" viewBox="0 0 48 48"><path d="M27 3 10 26h12l-2 19 18-26H26l1-16ZM4 17h8m-11 8h7m-5 8h8"/></symbol>
     <symbol id="icon-free" viewBox="0 0 48 48"><path d="m24 3 4 14 14 4-14 4-4 14-4-14-14-4 14-4 4-14Zm15 27 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6ZM9 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/></symbol>
   </svg>
@@ -27,36 +27,28 @@
     <section id="setup" class="menu home-screen">
       <div class="home-shell">
         <div class="home-language" aria-label="Lingua del gioco">
-          <span class="language-current" aria-current="page" aria-label="Italiano">🇮🇹 <b>IT</b></span>
-          <span class="language-future" aria-label="Inglese, in arrivo">🇬🇧 <b>EN</b></span>
+          <span class="language-current" aria-current="page" aria-label="Italiano">
+            <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>
+          </span>
+          <span class="language-future" aria-label="Inglese, Coming soon">
+            <svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="m0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"/><path d="m0 0 60 30M60 0 0 30" stroke="#c8102e" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="5"/></svg>
+            <small>Coming soon</small>
+          </span>
         </div>
         <header class="home-intro">
-          <p>Il tavolo è vostro</p>
           <h1>Prove Me <em>Wrong!</em></h1>
         </header>
-        <div class="home-grid">
-          <section class="home-deck-panel" aria-labelledby="deck-heading">
-            <div class="home-section-heading"><h2 id="deck-heading">Il mazzo</h2><span id="home-topic-count"></span></div>
-            <button id="deck-toggle" class="deck-toggle" type="button" aria-expanded="false" aria-controls="home-deck" aria-label="Apri il mazzo">
-              <span class="deck-stack" aria-hidden="true"><i></i><i></i><i></i><b>0</b></span>
-              <span class="deck-toggle-copy"><strong>Esplora gli argomenti</strong><small>Apri il mazzo e sfoglia le carte</small></span>
-              <span class="deck-chevron" aria-hidden="true">↗</span>
-            </button>
-            <div id="home-deck" class="topic-picker" aria-label="Argomenti del mazzo" hidden></div>
-          </section>
-          <section class="home-play-panel" aria-labelledby="play-heading">
-            <div class="home-preview-label"><span>Tema a sorpresa</span><span class="preview-spark" aria-hidden="true">✦</span></div>
-            <article id="home-topic" class="home-topic" aria-label="Anteprima casuale di un argomento"></article>
-            <div class="home-section-heading play-heading"><h2 id="play-heading">La partita</h2><span>Un giudice · due squadre</span></div>
         <form id="settings">
-          <label for="research">Ricerca (minuti)</label>
-          <input id="research" name="research" type="number" inputmode="numeric" min="0" max="120" step="1" value="5" required>
-          <label for="target">Punti per vincere</label>
-          <input id="target" name="target" type="number" inputmode="numeric" min="1" max="99" step="1" value="5" required>
+          <div class="setting-group">
+            <label for="research">Ricerca (minuti)</label>
+            <input id="research" name="research" type="number" inputmode="numeric" min="0" max="120" step="1" value="5" required>
+          </div>
+          <div class="setting-group">
+            <label for="target">Punti per vincere</label>
+            <input id="target" name="target" type="number" inputmode="numeric" min="1" max="99" step="1" value="5" required>
+          </div>
           <button class="button primary" type="submit">Inizia partita</button>
         </form>
-          </section>
-        </div>
       </div>
     </section>
 
