@@ -238,17 +238,30 @@ async function roll(active, face) {
 function nextRound() {
   topicCard.classList.remove("criterion-landed");
   match.recentSubcategories ??= [];
+  match.recentFamilies ??= [];
+  match.recentCategories ??= [];
   if (!match.deck.length) {
     match.deck = shuffledTopics();
   }
-  const recent = new Set(match.recentSubcategories.slice(-4));
-  const available = match.deck.filter((topic) => !recent.has(topicMetadata.get(topic)?.subcategory ?? "legacy:" + topic));
-  const candidates = available.length ? available : match.deck;
-  const topic = candidates[Math.floor(Math.random() * candidates.length)];
+  const details = (topic) => topicMetadata.get(topic) ?? {
+    category: "legacy:" + topic,
+    subcategory: "legacy:" + topic,
+    family: "legacy:" + topic,
+  };
+  const recentFamilies = new Set(match.recentFamilies.slice(-4));
+  const recentCategories = new Set(match.recentCategories.slice(-2));
+  const familyBalanced = match.deck.filter((topic) => !recentFamilies.has(details(topic).family));
+  const candidates = familyBalanced.filter((topic) => !recentCategories.has(details(topic).category));
+  const available = candidates.length ? candidates : familyBalanced.length ? familyBalanced : match.deck;
+  const topic = available[Math.floor(Math.random() * available.length)];
   match.deck.splice(match.deck.indexOf(topic), 1);
-  const subcategory = topicMetadata.get(topic)?.subcategory ?? "legacy:" + topic;
-  match.recentSubcategories.push(subcategory);
+  const metadata = details(topic);
+  match.recentSubcategories.push(metadata.subcategory);
   match.recentSubcategories = match.recentSubcategories.slice(-4);
+  match.recentFamilies.push(metadata.family);
+  match.recentFamilies = match.recentFamilies.slice(-4);
+  match.recentCategories.push(metadata.category);
+  match.recentCategories = match.recentCategories.slice(-2);
   match.current = { topic, face: drawDieFace() };
   setMatchPhase("intro");
   playIntro(match);
