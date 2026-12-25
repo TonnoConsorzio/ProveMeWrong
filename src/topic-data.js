@@ -112,6 +112,7 @@ const topicSubcategoryNames = {
 const topicFamilyBySubcategory = new Map([
   ["replacement-theory", "immigration"],
   ["border-violence", "immigration"],
+  ["ethnic-violence", "immigration"],
   ["forced-remigration", "immigration"],
   ["racial-conflict", "immigration"],
   ["majority-status", "immigration"],
