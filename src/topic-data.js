@@ -142,7 +142,7 @@ const topicCards = [
   ["020", "geopolitics", "ukraine-sovereignty", "L’Ucraina non ha diritto di esistere come Stato indipendente."],
   ["021", "nuclear", "atomic-bombings", "L’uso delle bombe atomiche su Hiroshima e Nagasaki è stato giustificato e necessario."],
   ["022", "nuclear", "nuclear-coercion", "Chi possiede l’arma nucleare ha il diritto di usarla per imporre la propria volontà."],
-  ["023", "nuclear", "nuclear-annihilation", "L’umanità merita di essere distrutta da un inverno nucleare."],
+  ["023", "nuclear", "nuclear-annihilation", "Sarebbe meglio che un inverno nucleare cancellasse l’umanità piuttosto che continuare così."],
   ["024", "nuclear", "anti-nuclear-activism", "Chi si oppone alle armi nucleari è un codardo."],
   ["025", "nuclear", "chemical-biological-weapons", "Usare armi chimiche o biologiche contro civili nemici è legittimo in guerra totale."],
   ["026", "nuclear", "preventive-strike", "Un attacco nucleare preventivo è morale se serve a salvare il proprio paese."],
