@@ -135,7 +135,7 @@ const topicCards = [
   ["013", "geopolitics", "ukraine-invasion", "Putin ha ragione a invadere l’Ucraina."],
   ["014", "geopolitics", "ukraine-nazism", "L’Ucraina è uno stato nazista artificiale."],
   ["015", "geopolitics", "territorial-claims", "La Russia ha il diritto di riprendersi i territori che considera suoi."],
-  ["016", "geopolitics", "traditional-values", "Putin difende i valori tradizionali contro l’Occidente decadente."],
+  ["016", "geopolitics", "traditional-values", "Putin sta salvando l’Europa dalla decadenza gay e femminista dell’Occidente."],
   ["017", "geopolitics", "nato-war-blame", "L’Occidente ha provocato la guerra in Ucraina."],
   ["018", "geopolitics", "nato-role", "La NATO è un’alleanza aggressiva e dovrebbe essere sciolta."],
   ["019", "geopolitics", "global-alignment", "È meglio stare con la Russia che con gli Stati Uniti."],
