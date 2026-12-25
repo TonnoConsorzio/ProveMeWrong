@@ -21,6 +21,10 @@ function readMatch(raw) {
       !Array.isArray(saved.deck) || !saved.deck.every((topic) => typeof topic === "string") ||
       (saved.recentSubcategories !== undefined && (!Array.isArray(saved.recentSubcategories) ||
         saved.recentSubcategories.length > 4 || !saved.recentSubcategories.every((subcategory) => typeof subcategory === "string"))) ||
+      (saved.recentFamilies !== undefined && (!Array.isArray(saved.recentFamilies) ||
+        saved.recentFamilies.length > 4 || !saved.recentFamilies.every((family) => typeof family === "string"))) ||
+      (saved.recentCategories !== undefined && (!Array.isArray(saved.recentCategories) ||
+        saved.recentCategories.length > 2 || !saved.recentCategories.every((category) => typeof category === "string"))) ||
       !Array.isArray(saved.rounds) || !saved.rounds.every(validRound) || !validHammers(saved.hammers) ||
       !["intro", "reading", "research", "debate", "point", "finish"].includes(saved.phase) ||
       typeof saved.current?.topic !== "string" || !between(saved.current.face, 0, dieFaces.length - 1) ||
