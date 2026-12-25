@@ -7,7 +7,7 @@ Un sito statico pubblicabile su GitHub Pages e usabile come plancia su un solo c
 ## Implementazione della beta
 
 - HTML, CSS e JavaScript del browser, senza backend.
-- 103 temi in italiano, classificati internamente in nove aree e sottocategorie, mescolati all’avvio della partita. La home contiene solo i controlli per ricerca e punti per vincere, senza mostrare il mazzo. Un tema non ripete le sottocategorie uscite nei quattro round precedenti. I percorsi relativi permettono di aprire il file HTML direttamente dal disco.
+- 110 temi in italiano, classificati internamente in nove aree e sottocategorie, mescolati all’avvio della partita. La home contiene solo i controlli per ricerca e punti per vincere, senza mostrare il mazzo. Un tema non ripete le sottocategorie uscite nei quattro round precedenti. I percorsi relativi permettono di aprire il file HTML direttamente dal disco.
 - Uno snapshot con versione in `localStorage` conserva impostazioni, mazzo, carta corrente, fase, scadenze e sentenze. I dati restano nel profilo e nell’indirizzo usati per giocare.
 - I colpi di martello e i punti sottratti sono nello stesso snapshot; il punteggio mostrato è netto e non scende sotto zero.
 - Il conto alla rovescia deriva da una scadenza assoluta. Il browser aggiorna la cifra ogni secondo e salva solo i cambi di stato. Il punto viene scritto prima dell’animazione, così il ripristino non lo duplica.
