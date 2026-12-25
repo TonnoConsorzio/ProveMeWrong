@@ -238,8 +238,12 @@ async function roll(active, face) {
 function nextRound() {
   topicCard.classList.remove("criterion-landed");
   match.recentSubcategories ??= [];
-  match.recentFamilies ??= [];
-  match.recentCategories ??= [];
+  match.recentFamilies ??= match.recentSubcategories.slice(-4).map((subcategory) =>
+    topicFamilyBySubcategory.get(subcategory) ?? subcategory);
+  match.recentCategories ??= [...(match.rounds ?? []).map((round) => round.topic), match.current?.topic]
+    .filter(Boolean)
+    .slice(-2)
+    .map((topic) => topicMetadata.get(topic)?.category ?? "legacy:" + topic);
   if (!match.deck.length) {
     match.deck = shuffledTopics();
   }
