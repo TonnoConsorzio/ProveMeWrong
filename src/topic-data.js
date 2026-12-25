@@ -109,6 +109,14 @@ const topicSubcategoryNames = {
   "sex-work-consent": "Prostituzione, consenso e diritti",
 };
 
+const topicFamilyBySubcategory = new Map([
+  ["replacement-theory", "immigration"],
+  ["border-violence", "immigration"],
+  ["forced-remigration", "immigration"],
+  ["racial-conflict", "immigration"],
+  ["majority-status", "immigration"],
+]);
+
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
 const topicCards = [
   ["001", "history", "hitler-leadership", "Hitler aveva ragione su molte cose."],
@@ -224,4 +232,7 @@ const topicCards = [
 ];
 
 const topics = topicCards.map(([, category, subcategory, text]) => text);
-const topicMetadata = new Map(topicCards.map(([id, category, subcategory, text]) => [text, { id, category, subcategory }]));
+const topicMetadata = new Map(topicCards.map(([id, category, subcategory, text]) => [
+  text,
+  { id, category, subcategory, family: topicFamilyBySubcategory.get(subcategory) ?? subcategory },
+]));
