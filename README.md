@@ -6,7 +6,7 @@ Digita i minuti per la ricerca e i punti per vincere. Con 0 minuti si passa dall
 
 Durante il dibattito si può assegnare un colpo di martello cliccando il gavel sotto la card della squadra. Al terzo colpo la squadra perde un punto e il conteggio riparte; il punteggio non scende sotto zero. Il punteggio è netto, mentre l’archivio conserva tutte le carte assegnate.
 
-Il sorteggio evita di ripetere una sottocategoria fra le ultime quattro carte: anche dentro la stessa area, i cinque temi consecutivi hanno sottocategorie diverse.
+Il sorteggio dà priorità ad aree assenti negli ultimi due round e a sottotemi o gruppi semantici non usciti negli ultimi quattro. Immigrazione e teorie della sostituzione sono trattate come un solo gruppo anche se compaiono in aree diverse. Se il mazzo residuo non offre carte compatibili, allenta prima il vincolo di area e poi quello di gruppo.
 
 La partita si salva sul dispositivo a ogni cambio di fase e a ogni punto. Dopo un ricaricamento o una riapertura nello stesso browser, scegli **Continua partita** o **Resetta partita**. Il timer di ricerca conserva la sua scadenza. Resetta partita cancella il salvataggio e torna alle impostazioni. Per recuperare una partita già avviata dal vecchio file locale, apri una volta il [vecchio indirizzo](prototype/ui/index.html).
 
