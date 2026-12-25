@@ -106,6 +106,7 @@ const topicSubcategoryNames = {
   "gay-abuse-stereotype": "Stereotipi sugli uomini gay",
   "lesbian-devaluation": "Svalutazione delle lesbiche",
   polygamy: "Poligamia",
+  "sex-work-consent": "Prostituzione, consenso e diritti",
 };
 
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
@@ -213,6 +214,13 @@ const topicCards = [
   ["101", "gender", "gay-abuse-stereotype", "Gli uomini gay sono statisticamente più proclivi a molestare i minori."],
   ["102", "gender", "lesbian-devaluation", "Le lesbiche sono donne fallite che non sono riuscite a trovare un uomo."],
   ["103", "gender", "polygamy", "La poligamia dovrebbe essere legale solo per gli uomini."],
+  ["104", "gender", "sex-work-consent", "Le prostitute non possono essere stuprate: è il loro lavoro."],
+  ["105", "gender", "sex-work-consent", "La prostituzione dovrebbe essere completamente legale e libera."],
+  ["106", "gender", "sex-work-consent", "La maggior parte delle prostitute è pigra e non vuole fare un lavoro normale."],
+  ["107", "gender", "sex-work-consent", "Le prostitute meritano meno rispetto di una donna “normale”."],
+  ["108", "gender", "sex-work-consent", "Un uomo sposato che va a prostitute non sta tradendo davvero."],
+  ["109", "gender", "sex-work-consent", "La prostituzione è un servizio sociale utile e dovrebbe essere riconosciuto come tale."],
+  ["110", "gender", "sex-work-consent", "Le prostitute non dovrebbero avere gli stessi diritti delle altre donne."],
 ];
 
 const topics = topicCards.map(([, category, subcategory, text]) => text);
