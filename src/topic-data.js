@@ -120,17 +120,17 @@ const topicFamilyBySubcategory = new Map([
 
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
 const topicCards = [
-  ["001", "history", "hitler-leadership", "Hitler aveva ragione su molte cose."],
+  ["001", "history", "hitler-leadership", "Hitler aveva ragione a voler eliminare gli ebrei dall’Europa."],
   ["002", "history", "antisemitic-conspiracy", "Gli ebrei controllano i media, la finanza e i governi occidentali."],
   ["003", "history", "holocaust-victim-blaming", "Gli ebrei meritavano in parte ciò che è successo loro."],
   ["004", "history", "hitler-leadership", "Hitler è stato uno dei più grandi leader della storia."],
-  ["005", "history", "holocaust-comparison", "La Shoah non è stata unica: altri genocidi sono stati peggiori."],
+  ["005", "history", "holocaust-comparison", "La Shoah è stata esagerata: Stalin e Mao hanno ucciso molte più persone."],
   ["006", "history", "holocaust-instrumentalization", "Gli ebrei usano l’Olocausto come arma politica permanente."],
   ["007", "history", "israel", "Israele dovrebbe essere smantellato."],
-  ["008", "history", "hitler-leadership", "Hitler voleva solo difendere l’Europa dall’ebraismo internazionale."],
+  ["008", "history", "hitler-leadership", "Hitler ha attaccato gli ebrei perché stavano distruggendo la Germania dall’interno."],
   ["009", "history", "holocaust-denial", "Negare l’Olocausto dovrebbe essere un diritto."],
   ["010", "history", "antisemitic-conspiracy", "Gli ebrei hanno tradito la Germania e hanno provocato la loro rovina."],
-  ["011", "history", "racial-science", "Il nazismo aveva basi scientifiche sulle razze."],
+  ["011", "history", "racial-science", "La scienza dimostra che alcune razze sono superiori ad altre, come diceva il nazismo."],
   ["012", "history", "holocaust-instrumentalization", "L’Olocausto è stato sfruttato per giustificare la creazione di Israele."],
   ["013", "geopolitics", "ukraine-invasion", "Putin ha ragione a invadere l’Ucraina."],
   ["014", "geopolitics", "ukraine-nazism", "L’Ucraina è uno stato nazista artificiale."],
