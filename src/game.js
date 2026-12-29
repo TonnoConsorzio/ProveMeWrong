@@ -747,23 +747,15 @@ board.addEventListener("transitionend", (event) => {
   const incoming = speaker === "gandhi" ? "::before" : "::after";
   if (speaker && event.pseudoElement === incoming) board.dataset.cover = speaker;
 });
-function playTearSound() {
-  if (!soundOn) return;
-  const sound = new Audio("assets/audio/paper-tear.mp3");
-  sound.volume = 0.72;
-  sound.play().catch(() => {});
-}
-
 async function discardCurrentCard() {
   if (board.hidden || !match || !["reading", "research", "debate"].includes(match.phase) || match.discarding) return;
   const active = match;
   active.discarding = true;
   clearTimeout(wakeup);
-  playTearSound();
   setMatchPhase("intro");
   announce("Carta scartata.");
   const rect = topicCard.getBoundingClientRect();
-  const halves = ["left", "right"].map((half) => {
+  const halves = ["top", "bottom"].map((half) => {
     const piece = topicCard.cloneNode(true);
     piece.removeAttribute("id");
     piece.removeAttribute("aria-live");
@@ -772,9 +764,7 @@ async function discardCurrentCard() {
       position: "fixed", left: rect.left + "px", top: rect.top + "px",
       width: rect.width + "px", height: rect.height + "px", margin: "0",
       zIndex: "1000", pointerEvents: "none", overflow: "hidden",
-      clipPath: half === "left"
-        ? "polygon(0 0, 49% 0, 46% 8%, 52% 14%, 45% 21%, 51% 28%, 44% 36%, 52% 43%, 46% 50%, 52% 57%, 45% 65%, 51% 72%, 44% 80%, 52% 87%, 46% 94%, 50% 100%, 0 100%)"
-        : "polygon(49% 0, 100% 0, 100% 100%, 50% 100%, 46% 94%, 52% 87%, 44% 80%, 51% 72%, 45% 65%, 52% 57%, 46% 50%, 52% 43%, 44% 36%, 51% 28%, 45% 21%, 52% 14%, 46% 8%)",
+      clipPath: half === "top" ? "inset(0 0 50% 0)" : "inset(50% 0 0 0)",
     });
     document.body.append(piece);
     return piece;
@@ -782,8 +772,8 @@ async function discardCurrentCard() {
   topicCard.hidden = true;
   if (!reduceMotion.matches) {
     await Promise.all(halves.map((piece, index) => animate(piece, [
-      { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1, filter: "drop-shadow(0 8px 14px #0002)" },
-      { transform: index ? "translate(25vw,-2vh) rotate(22deg) scale(.92)" : "translate(-25vw,2vh) rotate(-22deg) scale(.92)", opacity: 0, filter: "drop-shadow(0 1px 2px #0000)" },
+      { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+      { transform: index ? "translate(12vw,18vh) rotate(18deg)" : "translate(-12vw,-18vh) rotate(-18deg)", opacity: 0 },
     ], { duration: 520, easing: "cubic-bezier(.2,.7,.25,1)" })));
   } else {
     await pauseForMotion(100);
