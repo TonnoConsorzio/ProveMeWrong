@@ -41,7 +41,6 @@ const topicSubcategoryNames = {
   polygamy: "Poligamia",
   "sex-work-consent": "Prostituzione, consenso e diritti",
   "funeral-etiquette": "Riti funebri",
-  "family-testaments": "Testamenti e famiglia",
   "marriage-and-infidelity": "Matrimonio e tradimento",
   "funeral-sponsorship": "Pubblicità ai funerali",
   "inheritance-dispute": "Eredità e funerali",
@@ -90,7 +89,6 @@ const topicFamilyBySubcategory = new Map([
   ["censorship-order", "authoritarianism-and-civil-liberties"],
   ["hidden-power", "authoritarianism-and-civil-liberties"],
   ["funeral-etiquette", "death-and-inheritance"],
-  ["family-testaments", "family-and-inheritance"],
   ["marriage-and-infidelity", "relationships-and-marriage"],
   ["funeral-sponsorship", "death-and-inheritance"],
   ["inheritance-dispute", "death-and-inheritance"],
@@ -110,7 +108,6 @@ const topicFamilyBySubcategory = new Map([
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
 const topicCards = [
   ["001","death","funeral-etiquette","Ai funerali, per ogni «era tanto buono» dovrebbe essere obbligatorio raccontare una porcata del morto."],
-  ["004","family","family-testaments","Nel testamento ci vuole una recensione per ogni parente. «Figlio unico. Una stella. Non lo rifarei.»"],
   ["005","relationships","marriage-and-infidelity","È meno grave mettere le corna per una scopata che mettere la fede per un attico."],
   ["008","death","funeral-sponsorship","Anche le bare dovrebbero avere gli sponsor come in Formula 1. «L’ultimo saluto a nonno Pino è offerto da Poltronesofà.»"],
   ["010","death","inheritance-dispute","Se al funerale nessuno litiga per l’eredità, tanto valeva mandare un’e-mail."],
