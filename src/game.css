@@ -269,7 +269,7 @@ input[type="number"] {
   transform: none;
 }
 .archive-criterion { top: 8px; right: 8px; width: 28px; height: 28px; color: #66716f; }
-.archive-criterion { width: 28px; height: 28px; }
+.criterion-badge.archive-criterion { width: 28px; height: 28px; }
 .archive-criterion::after { top: calc(100% + 9px); bottom: auto; }
 .hammer-meter {
   position: absolute;
