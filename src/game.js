@@ -325,25 +325,32 @@ async function playIntro(active) {
 
 async function flyCriterion(active, criterion) {
   const flight = $("#criterion-flight");
-  const target = topicCard.querySelector(".topic-criterion").getBoundingClientRect();
+  const targetBadge = topicCard.querySelector(".topic-criterion");
+  const target = targetBadge.getBoundingClientRect();
   const stage = $(".stage").getBoundingClientRect();
-  const fromX = stage.left + stage.width / 2 - 27;
-  const fromY = stage.top + stage.height / 2 - 27;
-  const toX = target.left + target.width / 2 - 27;
-  const toY = target.top + target.height / 2 - 27;
-  flight.textContent = debateCriteria[criterion].icon;
+  const size = 40;
+  const fromX = stage.left + stage.width / 2 - size / 2;
+  const fromY = stage.top + stage.height / 2 - size / 2;
+  const toX = target.left + target.width / 2 - size / 2;
+  const toY = target.top + target.height / 2 - size / 2;
+  flight.replaceChildren();
+  const svg = targetBadge.querySelector("svg").cloneNode(true);
+  svg.removeAttribute("id");
+  flight.append(svg);
   flight.hidden = false;
   topicCard.classList.add("criterion-landed");
-  if (reduceMotion.matches) {
+  try {
+    if (!reduceMotion.matches) {
+      await animate(flight, [
+        { transform: `translate(${fromX}px, ${fromY}px) scale(1.25)`, filter: "grayscale(0)", opacity: 1, offset: 0 },
+        { transform: `translate(${fromX + (toX - fromX) * .75}px, ${fromY + (toY - fromY) * .75}px) scale(1.05)`, filter: "grayscale(.45)", opacity: 1, offset: .78 },
+        { transform: `translate(${toX}px, ${toY}px) scale(1)`, filter: "grayscale(1)", opacity: 0, offset: 1 },
+      ], { duration: 720, easing: "cubic-bezier(.2,.72,.24,1)" });
+    }
+  } finally {
     flight.hidden = true;
-    return;
+    flight.replaceChildren();
   }
-  await animate(flight, [
-    { transform: `translate(${fromX}px, ${fromY}px) scale(2.25)`, filter: "grayscale(0)", opacity: 1, offset: 0 },
-    { transform: `translate(${fromX + (toX - fromX) * .75}px, ${fromY + (toY - fromY) * .75}px) scale(.9)`, filter: "grayscale(.45)", opacity: 1, offset: .78 },
-    { transform: `translate(${toX}px, ${toY}px) scale(.62)`, filter: "grayscale(1)", opacity: 0, offset: 1 },
-  ], { duration: 720, easing: "cubic-bezier(.2,.72,.24,1)" });
-  if (match === active) flight.hidden = true;
 }
 
 function scheduleReading() {
