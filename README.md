@@ -1,6 +1,6 @@
 # Prove Me Wrong
 
-Party game di dibattito per due squadre e un giudice. La [beta](index.html) si può aprire su un computer collegato a una TV. La home mostra le impostazioni essenziali, dimensionate per essere lette da lontano. Il mazzo resta di 110 carte: 38 testi sono stati riscritti o sostituiti per aumentare varietà, umorismo e possibilità di discussione.
+Party game di dibattito per due squadre e un giudice. La [beta](index.html) si può aprire su un computer collegato a una TV. La home mostra le impostazioni essenziali, dimensionate per essere lette da lontano. Il mazzo beta contiene 41 carte selezionate per chiarezza, varietà e potenziale di discussione.
 
 Digita i minuti per la ricerca e i punti per vincere. Con 0 minuti si passa dalla lettura della carta direttamente al dibattito. Premi **Spazio** per passare il turno. Il dibattito dura finché il giudice clicca il punteggio della squadra vincente. I numeri accanto al punteggio aprono le carte vinte da quella squadra, a partire da 1.
 
