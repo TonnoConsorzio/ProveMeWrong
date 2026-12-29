@@ -12,11 +12,11 @@ Apri la [beta su GitHub Pages](https://tonnoconsorzio.github.io/ProveMeWrong/) o
 
 1. Il dado sceglie il criterio con cui il giudice valuterà il dibattito e viene rivelata una carta.
 2. Finita la ricerca, Hitler apre il dibattito. Premi **Spazio** per passare la parola.
-3. Il giudice assegna il punto cliccando il punteggio della squadra vincente.
+3. Il giudice assegna il punto cliccando il punteggio della squadra vincente. Con **R** scarta la carta corrente e ne pesca un’altra.
 4. Il giudice può assegnare colpi di martello durante il dibattito: al terzo colpo la squadra perde un punto. Le carte vinte restano archiviate accanto al punteggio.
 5. Vince la prima squadra che raggiunge il traguardo impostato.
 
-Il mazzo beta contiene **41 carte italiane**. Il sorteggio distribuisce gli argomenti ed evita, quando possibile, di proporre a breve distanza temi collegati.
+Il mazzo beta contiene **40 carte italiane**. Il sorteggio distribuisce gli argomenti ed evita, quando possibile, di proporre a breve distanza temi collegati.
 
 ## Salvataggio
 
