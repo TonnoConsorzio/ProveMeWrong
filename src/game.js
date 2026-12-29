@@ -46,7 +46,6 @@ function renderCriterionBadge(badge, value) {
   const summary = criterion.label + ": " + criterion.detail;
   badge.querySelector("use").setAttribute("href", "#icon-" + criterion.outline);
   badge.setAttribute("aria-label", summary);
-  badge.setAttribute("title", summary);
   badge.dataset.tooltip = summary;
 }
 
