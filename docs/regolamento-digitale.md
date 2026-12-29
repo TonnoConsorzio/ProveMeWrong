@@ -1,4 +1,4 @@
-# Regolamento digitale di Prove Me Wrong
+# Regolamento digitale di Prove Me Wrong aka. Tutorial Anti-Alberto
 
 Una persona fa da giudice. Gli altri giocano in due squadre e discutono il tema mostrato sulla TV.
 
