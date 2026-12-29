@@ -134,7 +134,7 @@ const topicCards = [
   ["077", "power", "authoritarian-rule", "Basta un’assemblea di condominio per capire che la democrazia ha fallito. Meglio una dittatura illuminata."],
   ["078","money","crime-and-tax-honesty","Un rapinatore che paga le tasse sul bottino è più onesto di un imprenditore che ti fa lo sconto senza fattura."],
   ["079", "power", "torture", "La tortura è legittima contro terroristi e nemici dello Stato."],
-  ["082", "power", "political-violence", "A volte, in politica, l’unico argomento che funziona è una sprangata."],
+  ["082", "power", "political-violence", "A volte, in politica, l’unico argomento che funziona è la violenza."],
   ["084", "power", "censorship-order", "Chi pensa di poter mantenere l’ordine senza censura non ha mai amministrato il gruppo WhatsApp dei genitori."],
   ["093", "conspiracy", "climate-hoax", "Si sono inventati il cambiamento climatico per controllare il mondo e hanno cominciato attaccando il tappo alla bottiglia."],
   ["095","media","true-crime-entertainment","Netflix ha più interesse della polizia a trovare un serial killer. La polizia ci chiude un caso, Netflix ci apre tre stagioni."],
