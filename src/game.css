@@ -318,8 +318,8 @@ input[type="number"] {
 .topic-text { display: block; padding-inline: 25px; }
 .topic-criterion { right: clamp(10px, 1.15vw, 20px); bottom: clamp(9px, 1.05vw, 18px); width: clamp(23px, 2.3vw, 36px); height: clamp(23px, 2.3vw, 36px); color: #66716f; opacity: .76; }
 .topic-criterion::after { top: calc(100% + 9px); bottom: auto; }
-.topic.criterion-landed .topic-criterion { animation: criterion-land 530ms cubic-bezier(.2,.7,.25,1) both; }
-@keyframes criterion-land { 0% { opacity: .2; transform: scale(2.2) rotate(-14deg); } 75% { opacity: 1; transform: scale(.88) rotate(3deg); } 100% { opacity: .78; transform: none; } }
+.topic.criterion-landed .topic-criterion { animation: criterion-land 280ms ease-out both; }
+@keyframes criterion-land { 0% { opacity: 0; transform: translateY(3px) scale(.9); } 100% { opacity: .76; transform: none; } }
 [data-phase="research"] .topic {
   font-size: clamp(1rem, 1.8vw, 2.6rem);
   padding-block: 16px;
