@@ -118,7 +118,7 @@ const topicCards = [
   ["035", "race", "racial-legal-privilege", "I bianchi dovrebbero avere privilegi legali nei loro paesi."],
   ["040", "race", "forced-remigration", "L’Europa dovrebbe rimpatriare forzatamente milioni di non europei."],
   ["047", "gender", "same-sex-parenting", "Gli omosessuali non dovrebbero adottare bambini."],
-  ["050", "gender", "minors-transition", "Far transizionare i minori è abuso sui bambini."],
+  ["050", "gender", "minors-transition", "Far fare la transizione a un minore è abuso sui bambini."],
   ["054", "gender", "feminism", "Il femminismo ha fatto più danni che benefici alla società."],
   ["060", "religion", "islam-west", "L’Islam è incompatibile con la società occidentale."],
   ["064", "bioethics", "abortion", "Abortire è uccidere un bambino, anche a due settimane."],
