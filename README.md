@@ -16,7 +16,7 @@ Apri la [beta su GitHub Pages](https://tonnoconsorzio.github.io/ProveMeWrong/) o
 4. Il giudice può assegnare colpi di martello durante il dibattito: al terzo colpo la squadra perde un punto. Le carte vinte restano archiviate accanto al punteggio.
 5. Vince la prima squadra che raggiunge il traguardo impostato.
 
-Il mazzo beta contiene **43 carte italiane**. Il sorteggio distribuisce gli argomenti ed evita, quando possibile, di proporre a breve distanza temi collegati.
+Il mazzo beta contiene **42 carte italiane**. Il sorteggio distribuisce gli argomenti ed evita, quando possibile, di proporre a breve distanza temi collegati.
 
 ## Salvataggio
 
