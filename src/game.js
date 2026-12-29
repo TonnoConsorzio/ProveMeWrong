@@ -209,7 +209,7 @@ async function roll(active, face) {
     tone(126, .4, .11, .13, "triangle");
     tone(95, .72, .12, .12, "triangle");
     tone(72, .96, .13, .08, "triangle");
-    const duration = 1170;
+    const duration = 1800;
     const path = [
       { transform: "translate(-112%, -82%)", offset: 0 },
       { transform: "translate(-58%, 0)", offset: .36 },
@@ -230,7 +230,7 @@ async function roll(active, face) {
     ], { duration, easing: "cubic-bezier(.15,.55,.49,1)" }).finished.catch(() => {});
   }
 
-  await pauseForMotion(200);
+  await pauseForMotion(320);
   if (match !== active) return;
   diceScene.hidden = true;
   $(".criterion-icon").textContent = criterion.icon;
@@ -239,7 +239,7 @@ async function roll(active, face) {
   criterionCard.hidden = false;
   announce("Criterio: " + criterion.label + ". " + criterion.detail);
   tone(587, 0, .23, .08);
-  await wait(2350);
+  await wait(3000);
   if (match === active) criterionCard.hidden = true;
 }
 
@@ -293,14 +293,14 @@ async function playIntro(active) {
   deckView.hidden = false;
   tone(221, 0, .06, .06, "triangle");
   tone(330, .14, .09, .06, "triangle");
-  await pauseForMotion(620);
+  await pauseForMotion(800);
   if (match !== active) return;
   if (!reduceMotion.matches) {
     await animate(drawnCard, [
       { transform: "none", offset: 0 },
       { transform: "translate(65%, -33%) rotate(9deg) scale(1.13)", offset: .46 },
       { transform: "perspective(650px) translate(0, -6%) rotateY(90deg) scale(1.23)", offset: 1 },
-    ], { duration: 570, easing: "ease-in-out", fill: "forwards" });
+    ], { duration: 650, easing: "ease-in-out", fill: "forwards" });
     if (match !== active) return;
     drawnCard.getAnimations().forEach((animation) => animation.cancel());
   }
@@ -317,7 +317,7 @@ async function playIntro(active) {
   if (match !== active) return;
   await flyCriterion(active, criterion);
   if (match !== active) return;
-  const readingTime = Math.min(5200, Math.max(2400, active.current.topic.length * 38));
+  const readingTime = Math.min(12000, Math.max(6000, active.current.topic.length * 60));
   match.deadline = Date.now() + readingTime;
   setMatchPhase("reading");
   announce("Tema: " + match.current.topic);
