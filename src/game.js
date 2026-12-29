@@ -324,33 +324,14 @@ async function playIntro(active) {
 }
 
 async function flyCriterion(active, criterion) {
-  const flight = $("#criterion-flight");
-  const targetBadge = topicCard.querySelector(".topic-criterion");
-  const target = targetBadge.getBoundingClientRect();
-  const stage = $(".stage").getBoundingClientRect();
-  const size = 40;
-  const fromX = stage.left + stage.width / 2 - size / 2;
-  const fromY = stage.top + stage.height / 2 - size / 2;
-  const toX = target.left + target.width / 2 - size / 2;
-  const toY = target.top + target.height / 2 - size / 2;
-  flight.replaceChildren();
-  const svg = targetBadge.querySelector("svg").cloneNode(true);
-  svg.removeAttribute("id");
-  flight.append(svg);
-  flight.hidden = false;
+  const badge = topicCard.querySelector(".topic-criterion");
   topicCard.classList.add("criterion-landed");
-  try {
-    if (!reduceMotion.matches) {
-      await animate(flight, [
-        { transform: `translate(${fromX}px, ${fromY}px) scale(1.25)`, filter: "grayscale(0)", opacity: 1, offset: 0 },
-        { transform: `translate(${fromX + (toX - fromX) * .75}px, ${fromY + (toY - fromY) * .75}px) scale(1.05)`, filter: "grayscale(.45)", opacity: 1, offset: .78 },
-        { transform: `translate(${toX}px, ${toY}px) scale(1)`, filter: "grayscale(1)", opacity: 0, offset: 1 },
-      ], { duration: 720, easing: "cubic-bezier(.2,.72,.24,1)" });
-    }
-  } finally {
-    flight.hidden = true;
-    flight.replaceChildren();
-  }
+  if (reduceMotion.matches) return;
+  await animate(badge, [
+    { transform: "scale(.78) rotate(-8deg)", opacity: .25 },
+    { transform: "scale(1.12) rotate(4deg)", opacity: 1, offset: .7 },
+    { transform: "scale(1) rotate(0deg)", opacity: 1 },
+  ], { duration: 420, easing: "cubic-bezier(.18,.75,.22,1)" });
 }
 
 function scheduleReading() {
@@ -766,15 +747,23 @@ board.addEventListener("transitionend", (event) => {
   const incoming = speaker === "gandhi" ? "::before" : "::after";
   if (speaker && event.pseudoElement === incoming) board.dataset.cover = speaker;
 });
+function playTearSound() {
+  if (!soundOn) return;
+  const sound = new Audio("assets/audio/paper-tear.mp3");
+  sound.volume = 0.72;
+  sound.play().catch(() => {});
+}
+
 async function discardCurrentCard() {
   if (board.hidden || !match || !["reading", "research", "debate"].includes(match.phase) || match.discarding) return;
   const active = match;
   active.discarding = true;
   clearTimeout(wakeup);
+  playTearSound();
   setMatchPhase("intro");
   announce("Carta scartata.");
   const rect = topicCard.getBoundingClientRect();
-  const halves = ["top", "bottom"].map((half) => {
+  const halves = ["left", "right"].map((half) => {
     const piece = topicCard.cloneNode(true);
     piece.removeAttribute("id");
     piece.removeAttribute("aria-live");
@@ -783,7 +772,9 @@ async function discardCurrentCard() {
       position: "fixed", left: rect.left + "px", top: rect.top + "px",
       width: rect.width + "px", height: rect.height + "px", margin: "0",
       zIndex: "1000", pointerEvents: "none", overflow: "hidden",
-      clipPath: half === "top" ? "inset(0 0 50% 0)" : "inset(50% 0 0 0)",
+      clipPath: half === "left"
+        ? "polygon(0 0, 49% 0, 46% 8%, 52% 14%, 45% 21%, 51% 28%, 44% 36%, 52% 43%, 46% 50%, 52% 57%, 45% 65%, 51% 72%, 44% 80%, 52% 87%, 46% 94%, 50% 100%, 0 100%)"
+        : "polygon(49% 0, 100% 0, 100% 100%, 50% 100%, 46% 94%, 52% 87%, 44% 80%, 51% 72%, 45% 65%, 52% 57%, 46% 50%, 52% 43%, 44% 36%, 51% 28%, 45% 21%, 52% 14%, 46% 8%)",
     });
     document.body.append(piece);
     return piece;
@@ -791,8 +782,8 @@ async function discardCurrentCard() {
   topicCard.hidden = true;
   if (!reduceMotion.matches) {
     await Promise.all(halves.map((piece, index) => animate(piece, [
-      { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-      { transform: index ? "translate(12vw,18vh) rotate(18deg)" : "translate(-12vw,-18vh) rotate(-18deg)", opacity: 0 },
+      { transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1, filter: "drop-shadow(0 8px 14px #0002)" },
+      { transform: index ? "translate(25vw,-2vh) rotate(22deg) scale(.92)" : "translate(-25vw,2vh) rotate(-22deg) scale(.92)", opacity: 0, filter: "drop-shadow(0 1px 2px #0000)" },
     ], { duration: 520, easing: "cubic-bezier(.2,.7,.25,1)" })));
   } else {
     await pauseForMotion(100);
