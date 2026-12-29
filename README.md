@@ -2,9 +2,11 @@
 
 Party game italiano di dibattito per due squadre e un giudice. Proietta la plancia su una TV e usa il computer per avviare i round e assegnare i punti.
 
+Prove Me Wrong è un progetto fan-made indipendente e non ufficiale, ispirato al gioco da tavolo [Dio, Hitler e Gandhi entrano in un bar…](https://www.asmodee.it/product/dio-hitler-e-gandhi-entrano-in-un-bar/). Non è affiliato ad Asmodee.
+
 ## Avviare una partita
 
-Apri `index.html` in un browser oppure avvia il sito pubblicato con GitHub Pages. Scegli i minuti di ricerca e i punti necessari per vincere. La ricerca può durare anche 0 minuti.
+Apri la [beta su GitHub Pages](https://tonnoconsorzio.github.io/ProveMeWrong/) oppure `index.html` nel browser. Scegli i minuti di ricerca e i punti necessari per vincere. La ricerca può durare anche 0 minuti.
 
 ## Come si gioca
 
@@ -22,13 +24,14 @@ La partita si salva automaticamente nel browser. Dopo F5 o una riapertura, puoi 
 
 ## GitHub Pages
 
-Il workflow [pages.yml](.github/workflows/pages.yml) pubblica il sito quando cambia `main`. In **Settings → Pages → Build and deployment**, seleziona **GitHub Actions** come sorgente. Puoi avviare il workflow anche dalla scheda **Actions**.
+Il workflow [pages.yml](.github/workflows/pages.yml) pubblica il sito quando cambia `main`. In **Settings → Pages → Build and deployment**, seleziona **GitHub Actions** come sorgente. `robots.txt`, `sitemap.xml` e `llms.txt` vengono pubblicati insieme alla beta. Dopo la pubblicazione, invia la sitemap a Google Search Console per chiedere l’indicizzazione; la presenza nei risultati non è immediata né garantita.
 
 ## Documentazione
 
-- [Regolamento digitale](docs/regolamento-digitale.md)
+- [Tutorial Anti-Alberto e regolamento digitale](docs/regolamento-digitale.md)
 - [Guida alla schermata TV](docs/schermata-tv.md)
 - [Ricerca sul lancio del dado](docs/ricerca-sequenza-dado.md)
 - [Criteri e regole di condotta](docs/ricerca-dado-e-condotta.md)
 - [Specifiche dei colpi di martello](.scratch/condotta/spec.md)
 - [Specifica e ticket locali](.scratch/gameplay-tv/spec.md)
+
