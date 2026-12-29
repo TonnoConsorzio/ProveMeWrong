@@ -1,0 +1,20 @@
+# Prove Me Wrong
+
+> Prove Me Wrong è una plancia digitale fan-made, indipendente e non ufficiale per partite di dibattito a squadre. È ispirata al party game da tavolo «Dio, Hitler e Gandhi entrano in un bar…».
+
+## Progetto
+
+- Lingua: italiano.
+- Formato: sito statico per browser, pensato per un computer collegato a una TV.
+- Partita: due squadre, un giudice, un dado dei criteri, carte dibattito e punti.
+- Ricerca: durata configurabile da 0 a 120 minuti.
+- Salvataggio: locale nel browser, senza account.
+- Il progetto non è ufficiale e non è affiliato al publisher del gioco da tavolo.
+
+## Link
+
+- Beta: https://tonnoconsorzio.github.io/ProveMeWrong/
+- Repository e README: https://github.com/TonnoConsorzio/ProveMeWrong
+- Regolamento digitale: https://github.com/TonnoConsorzio/ProveMeWrong/blob/main/docs/regolamento-digitale.md
+- Riferimento al gioco da tavolo: https://www.asmodee.it/product/dio-hitler-e-gandhi-entrano-in-un-bar/
+
