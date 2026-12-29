@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p _site/prototype/ui
-          cp index.html .nojekyll _site/
+          cp index.html .nojekyll robots.txt sitemap.xml llms.txt _site/
           cp -R assets src _site/
           cp prototype/ui/index.html _site/prototype/ui/
 
@@ -50,3 +50,4 @@ jobs:
       - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
