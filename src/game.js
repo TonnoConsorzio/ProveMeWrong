@@ -40,11 +40,19 @@ function gavelIcon() {
   return icon;
 }
 
+function renderCriterionBadge(badge, value) {
+  const criterion = debateCriteria[value] ?? Object.values(debateCriteria).find((item) => item.label === value);
+  if (!criterion) return;
+  const summary = criterion.label + ": " + criterion.detail;
+  badge.querySelector("use").setAttribute("href", "#icon-" + criterion.outline);
+  badge.setAttribute("aria-label", summary);
+  badge.setAttribute("title", summary);
+  badge.dataset.tooltip = summary;
+}
+
 function renderTopic(topic, criterion) {
   topicCard.querySelector(".topic-text").textContent = topic;
-  const use = topicCard.querySelector(".topic-criterion use");
-  use.setAttribute("href", "#icon-" + debateCriteria[criterion].outline);
-  topicCard.querySelector(".topic-criterion").setAttribute("aria-label", debateCriteria[criterion].label);
+  renderCriterionBadge(topicCard.querySelector(".topic-criterion"), criterion);
 }
 
 function phase(name) {
@@ -519,6 +527,7 @@ function showArchiveCard(index) {
     }
     if (selected) {
       const text = card.querySelector("p");
+      renderCriterionBadge(card.querySelector(".archive-criterion"), round.criterion);
       if (opening || text.textContent !== round.topic) {
         text.textContent = round.topic;
         if (!reduceMotion.matches) {
@@ -824,3 +833,4 @@ try {
 } catch {
   reportStorage("Impossibile leggere il salvataggio locale. Puoi avviare una nuova partita.");
 }
+
