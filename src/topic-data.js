@@ -18,6 +18,7 @@ const topicCategoryNames = {
   politics: "Politica e istituzioni",
   "daily-life": "Vita quotidiana",
   bureaucracy: "Burocrazia e servizi pubblici",
+  media: "Media, crimine e intrattenimento",
 };
 
 const topicSubcategoryNames = {
@@ -136,6 +137,10 @@ const topicSubcategoryNames = {
   "aging-and-queues": "Età e code quotidiane",
   "public-aid-forms": "Moduli per gli aiuti pubblici",
   "homophobia-rhetoric": "Retorica sull’omofobia",
+  "sex-with-an-ex": "Sesso con un ex",
+  "religious-giving-and-miracles": "Offerte e miracoli",
+  "true-crime-entertainment": "True crime e intrattenimento",
+  "crime-and-tax-honesty": "Criminalità e onestà fiscale",
 };
 
 const topicFamilyBySubcategory = new Map([
@@ -242,6 +247,11 @@ const topicFamilyBySubcategory = new Map([
   ["aging-and-queues", "daily-life"],
   ["public-aid-forms", "bureaucracy"],
   ["homophobia-rhetoric", "lgbtq-and-gender-politics"],
+  ["sex-with-an-ex", "relationships-and-marriage"],
+  ["religious-giving-and-miracles", "religion-and-morality"],
+  ["true-crime-entertainment", "media-and-crime"],
+  ["crime-and-tax-honesty", "tax-and-civic-honesty"],
+  ["infidelity-tax", "tax-and-civic-honesty"],
 ]);
 
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
@@ -306,7 +316,7 @@ const topicCards = [
   ["058", "religion", "atheist-morality", "Chi non crede in Dio non ha basi morali solide."],
   ["059", "religion", "religion-fraud", "La religione organizzata è la più grande frode della storia."],
   ["060", "religion", "islam-west", "L’Islam è incompatibile con la società occidentale."],
-  ["061", "religion", "church-accountability", "La Chiesa ha sempre protetto i suoi interessi prima delle vittime."],
+  ["061","religion","religious-giving-and-miracles","La Chiesa dovrebbe restituire le offerte se il miracolo non arriva."],
   ["062","religion","religious-holiday-labor","Il calendario dovrebbe pagare gli straordinari a chi lavora durante tutte le feste comandate."],
   ["063","religion","religion-and-war","Le religioni dovrebbero pubblicare ogni anno il bilancio delle guerre che hanno benedetto."],
   ["064", "bioethics", "abortion", "Abortire è uccidere un bambino, anche a due settimane."],
@@ -323,7 +333,7 @@ const topicCards = [
   ["075","bureaucracy","public-aid-forms","L’accesso agli aiuti pubblici dovrebbe funzionare come una coda online per comprare i biglietti di un concerto."],
   ["076", "bioethics", "resource-worth", "Chi non produce nulla non merita cibo, cure e casa pagati dagli altri."],
   ["077", "power", "authoritarian-rule", "La democrazia è un sistema fallimentare: meglio una dittatura illuminata."],
-  ["078", "power", "poverty-and-merit", "I poveri sono poveri perché sono pigri, stupidi o geneticamente inferiori."],
+  ["078","money","crime-and-tax-honesty","Un rapinatore che paga le tasse è più onesto di un imprenditore che le evade."],
   ["079", "power", "torture", "La tortura è legittima contro terroristi e nemici dello Stato."],
   ["080", "power", "slavery", "La schiavitù ha civilizzato popoli che altrimenti sarebbero rimasti selvaggi."],
   ["081", "power", "cultural-erasure", "Alcune culture meritano di scomparire."],
@@ -340,7 +350,7 @@ const topicCards = [
   ["092","conspiracy","vaccine-plot","Chi diffonde teorie sui vaccini dovrebbe allegare la ricevuta d’acquisto del microchip che sostiene di avere."],
   ["093", "conspiracy", "climate-hoax", "Il cambiamento climatico è una truffa per imporre controllo globale."],
   ["094", "conspiracy", "replacement-theory", "L’uomo bianco è sotto attacco demografico e culturale intenzionale."],
-  ["095","conspiracy","media-bias","I giornali dovrebbero pagare una penale quando usano «bufera» per una frase scritta su X."],
+  ["095","media","true-crime-entertainment","Netflix ha più interesse della polizia a trovare un serial killer."],
   ["096", "conspiracy", "replacement-theory", "Esiste un piano per sostituire i popoli europei con altri."],
   ["097","conspiracy","global-elites","Le élite globali dovrebbero lasciare un numero di telefono per le lamentele sul prezzo del parcheggio."],
   ["098", "conspiracy", "hidden-power", "La democrazia è solo un teatro: il vero potere sta altrove."],
@@ -353,7 +363,7 @@ const topicCards = [
   ["105", "gender", "sex-work-consent", "La prostituzione dovrebbe essere completamente legale e libera."],
   ["106", "gender", "sex-work-consent", "La maggior parte delle prostitute è pigra e non vuole fare un lavoro normale."],
   ["107", "gender", "sex-work-consent", "Le prostitute meritano meno rispetto di una donna “normale”."],
-  ["108", "gender", "sex-work-consent", "Un uomo sposato che va a prostitute non sta tradendo davvero."],
+  ["108","relationships","sex-with-an-ex","Il sesso con un ex dovrebbe essere considerato accanimento terapeutico."],
   ["109", "gender", "sex-work-consent", "La prostituzione è un servizio sociale utile e dovrebbe essere riconosciuto come tale."],
   ["110", "gender", "sex-work-consent", "Le prostitute non dovrebbero avere gli stessi diritti delle altre donne."],
 ];
