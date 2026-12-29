@@ -110,12 +110,88 @@ const topicSubcategoryNames = {
 };
 
 const topicFamilyBySubcategory = new Map([
+  ["hitler-leadership", "antisemitism-and-shoah"],
+  ["antisemitic-conspiracy", "antisemitism-and-shoah"],
+  ["holocaust-victim-blaming", "antisemitism-and-shoah"],
+  ["holocaust-comparison", "antisemitism-and-shoah"],
+  ["holocaust-instrumentalization", "antisemitism-and-shoah"],
+  ["holocaust-denial", "antisemitism-and-shoah"],
+
   ["replacement-theory", "immigration"],
   ["border-violence", "immigration"],
   ["ethnic-violence", "immigration"],
   ["forced-remigration", "immigration"],
   ["racial-conflict", "immigration"],
   ["majority-status", "immigration"],
+
+  ["racial-hierarchy", "racial-hierarchy-and-pseudoscience"],
+  ["racial-science", "racial-hierarchy-and-pseudoscience"],
+  ["genetic-intelligence", "racial-hierarchy-and-pseudoscience"],
+  ["genetic-crime", "racial-hierarchy-and-pseudoscience"],
+  ["racial-legal-privilege", "racial-hierarchy-and-pseudoscience"],
+  ["racial-mixing", "racial-hierarchy-and-pseudoscience"],
+  ["african-poverty", "racial-hierarchy-and-pseudoscience"],
+  ["colonialism", "racial-hierarchy-and-pseudoscience"],
+  ["eugenics", "racial-hierarchy-and-pseudoscience"],
+
+  ["women-ability", "misogyny-and-gender-roles"],
+  ["gender-roles", "misogyny-and-gender-roles"],
+  ["male-dominance", "misogyny-and-gender-roles"],
+  ["women-in-politics", "misogyny-and-gender-roles"],
+  ["feminism", "misogyny-and-gender-roles"],
+  ["women-age-value", "misogyny-and-gender-roles"],
+
+  ["same-sex-parenting", "lgbtq-and-gender-politics"],
+  ["homosexuality", "lgbtq-and-gender-politics"],
+  ["trans-identity", "lgbtq-and-gender-politics"],
+  ["minors-transition", "lgbtq-and-gender-politics"],
+  ["gay-abuse-stereotype", "lgbtq-and-gender-politics"],
+  ["lesbian-devaluation", "lgbtq-and-gender-politics"],
+  ["traditional-values", "lgbtq-and-gender-politics"],
+
+  ["sexual-assault-blame", "sexual-consent-and-sex-work"],
+  ["false-assault-claims", "sexual-consent-and-sex-work"],
+  ["wartime-sexual-violence", "sexual-consent-and-sex-work"],
+  ["sex-work-consent", "sexual-consent-and-sex-work"],
+
+  ["atomic-bombings", "nuclear-and-wmd"],
+  ["nuclear-coercion", "nuclear-and-wmd"],
+  ["nuclear-annihilation", "nuclear-and-wmd"],
+  ["anti-nuclear-activism", "nuclear-and-wmd"],
+  ["chemical-biological-weapons", "nuclear-and-wmd"],
+  ["preventive-strike", "nuclear-and-wmd"],
+  ["deterrence", "nuclear-and-wmd"],
+  ["disarmament", "nuclear-and-wmd"],
+
+  ["ukraine-invasion", "ukraine-and-geopolitics"],
+  ["ukraine-nazism", "ukraine-and-geopolitics"],
+  ["territorial-claims", "ukraine-and-geopolitics"],
+  ["nato-war-blame", "ukraine-and-geopolitics"],
+  ["nato-role", "ukraine-and-geopolitics"],
+  ["global-alignment", "ukraine-and-geopolitics"],
+  ["ukraine-sovereignty", "ukraine-and-geopolitics"],
+
+  ["abortion", "abortion-and-infant-life"],
+  ["prenatal-disability", "abortion-and-infant-life"],
+  ["infanticide", "abortion-and-infant-life"],
+
+  ["mandatory-euthanasia", "life-worth-and-eugenics"],
+  ["disability-worth", "life-worth-and-eugenics"],
+  ["capital-punishment", "life-worth-and-eugenics"],
+  ["reproduction-worth", "life-worth-and-eugenics"],
+  ["human-animal-value", "life-worth-and-eugenics"],
+  ["mental-illness", "life-worth-and-eugenics"],
+  ["state-worth", "life-worth-and-eugenics"],
+  ["resource-worth", "life-worth-and-eugenics"],
+
+  ["authoritarian-rule", "authoritarianism-and-civil-liberties"],
+  ["torture", "authoritarianism-and-civil-liberties"],
+  ["political-violence", "authoritarianism-and-civil-liberties"],
+  ["human-rights", "authoritarianism-and-civil-liberties"],
+  ["censorship-order", "authoritarianism-and-civil-liberties"],
+  ["dangerous-speech", "authoritarianism-and-civil-liberties"],
+  ["mass-torture", "authoritarianism-and-civil-liberties"],
+  ["hidden-power", "authoritarianism-and-civil-liberties"],
 ]);
 
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
