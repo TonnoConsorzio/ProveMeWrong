@@ -425,15 +425,18 @@ function renderHammers() {
       icon.classList.add("hammer-earned");
       return icon;
     });
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "hammer-next";
-    button.disabled = impact;
-    button.setAttribute("aria-label", "Assegna il colpo di martello " + (count + 1) + " a " + teamNames[team]);
-    button.append(gavelIcon());
-    meter.replaceChildren(...earned, button);
+    const children = [...earned];
+    if (!impact) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "hammer-next";
+      button.setAttribute("aria-label", "Assegna il colpo di martello " + (count + 1) + " a " + teamNames[team]);
+      button.append(gavelIcon());
+      button.addEventListener("click", () => addHammer(team, meter));
+      children.push(button);
+    }
+    meter.replaceChildren(...children);
     meter.hidden = match.phase !== "debate";
-    button.addEventListener("click", () => addHammer(team, meter));
   }
 }
 
