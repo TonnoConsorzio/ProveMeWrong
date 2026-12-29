@@ -55,7 +55,6 @@ const topicSubcategoryNames = {
   "sexual-performance": "Sesso e prestazione",
   "workplace-family-rhetoric": "Aziende e retorica familiare",
   "unpaid-experience": "Lavoro gratuito e curriculum",
-  "reincarnation-abortion-queue": "Reincarnazione e aborto",
   "misogyny-and-mother-exception": "Misoginia e doppio standard",
   "true-crime-entertainment": "True crime e intrattenimento",
   "crime-and-tax-honesty": "Criminalità e onestà fiscale",
@@ -106,7 +105,6 @@ const topicFamilyBySubcategory = new Map([
   ["sexual-performance", "relationships-and-marriage"],
   ["workplace-family-rhetoric", "workplace-and-money"],
   ["unpaid-experience", "workplace-and-money"],
-  ["reincarnation-abortion-queue", "abortion-and-infant-life"],
   ["misogyny-and-mother-exception", "misogyny-and-gender-roles"],
   ["true-crime-entertainment", "media-and-crime"],
   ["crime-and-tax-honesty", "tax-and-civic-honesty"],
@@ -157,7 +155,6 @@ const topicCards = [
   ["116", "relationships", "sexual-performance", "Fingere un orgasmo dovrebbe essere considerato favoreggiamento dell'incompetenza."],
   ["117", "money", "unpaid-experience", "È più dignitoso vendere foto dei piedi che lavorare gratuitamente per fare esperienza."],
   ["118", "money", "workplace-family-rhetoric", "Le aziende che definiscono i dipendenti «una famiglia» dovrebbero includerli nel testamento."],
-  ["119", "bioethics", "reincarnation-abortion-queue", "Se la reincarnazione esiste, abortire significa semplicemente rimettersi in coda."],
   ["120", "gender", "misogyny-and-mother-exception", "Un uomo che considera tutte le donne delle puttane dovrebbe spiegare perché sua madre rappresenta un'eccezione statistica."],
 ];
 
