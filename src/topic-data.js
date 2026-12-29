@@ -153,7 +153,7 @@ const topicCards = [
   ["116", "relationships", "sexual-performance", "Fingere un orgasmo dovrebbe essere considerato favoreggiamento dell'incompetenza."],
   ["117", "money", "unpaid-experience", "È più dignitoso vendere foto dei piedi che lavorare gratuitamente per fare esperienza."],
   ["118", "money", "workplace-family-rhetoric", "Le aziende che definiscono i dipendenti «una famiglia» dovrebbero includerli nel testamento."],
-  ["120", "gender", "misogyny-and-mother-exception", "Un uomo che considera tutte le donne delle puttane dovrebbe spiegare perché sua madre rappresenta un'eccezione statistica."],
+  ["120", "gender", "misogyny-and-mother-exception", "Un uomo che sostiene che tutte le donne siano puttane dovrebbe portare prove per spiegare perché sua madre sia un’eccezione statistica."],
 ];
 
 const topics = topicCards.map(([, category, subcategory, text]) => text);
