@@ -796,18 +796,17 @@ async function discardCurrentCard() {
   nextRound();
 }
 
+window.addEventListener("keydown", (event) => {
+  if ((event.code === "KeyR" || event.key?.toLowerCase() === "r") &&
+      !event.altKey && !event.ctrlKey && !event.metaKey && !board.hidden) {
+    event.preventDefault();
+    if (!event.repeat) void discardCurrentCard();
+  }
+}, true);
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && archives.some((archive) => !archive.querySelector(".archive-card").hidden)) {
     closeArchive();
-    return;
-  }
-  if (event.key.toLowerCase() === "r" && !event.defaultPrevented && !event.isComposing &&
-      !event.altKey && !event.ctrlKey && !event.metaKey && !board.hidden &&
-      !event.target.isContentEditable && !event.target.closest?.("input, textarea, select")) {
-    if (!event.repeat) {
-      event.preventDefault();
-      discardCurrentCard();
-    }
     return;
   }
 
