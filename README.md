@@ -19,3 +19,6 @@ Il workflow `.github/workflows/pages.yml` pubblica la beta statica su GitHub Pag
 - [Specifiche dei colpi di martello](.scratch/condotta/spec.md)
 - [Specifica e ticket locali](.scratch/gameplay-tv/spec.md)
 
+## Contributors
+
+- OpenAI Codex — assistente AI per lo sviluppo.
