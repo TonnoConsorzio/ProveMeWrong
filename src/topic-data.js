@@ -55,7 +55,13 @@ const topicSubcategoryNames = {
   "parent-reviews": "Figli e genitori",
   "sex-with-an-ex": "Sesso con un ex",
   "religious-giving-and-miracles": "Offerte e miracoli",
-  "true-crime-entertainment": "True crime e intrattenimento",
+  "caregiver-inheritance": "Assistenza ed eredità",
+  "resurrection-sacrifice": "Resurrezione e sacrificio",
+  "capital-punishment": "Pena di morte",
+  "sexual-performance": "Sesso e prestazione",
+  "workplace-family-rhetoric": "Aziende e retorica familiare",
+  "unpaid-experience": "Lavoro gratuito e curriculum",
+  "reincarnation-abortion-queue": "Reincarnazione e aborto",  "true-crime-entertainment": "True crime e intrattenimento",
   "crime-and-tax-honesty": "Criminalità e onestà fiscale",
 };
 
@@ -104,7 +110,13 @@ const topicFamilyBySubcategory = new Map([
   ["parent-reviews", "family-and-inheritance"],
   ["sex-with-an-ex", "relationships-and-marriage"],
   ["religious-giving-and-miracles", "religion-and-morality"],
-  ["true-crime-entertainment", "media-and-crime"],
+  ["caregiver-inheritance", "death-and-inheritance"],
+  ["resurrection-sacrifice", "afterlife-and-religious-paperwork"],
+  ["capital-punishment", "life-worth-and-eugenics"],
+  ["sexual-performance", "relationships-and-marriage"],
+  ["workplace-family-rhetoric", "workplace-and-money"],
+  ["unpaid-experience", "workplace-and-money"],
+  ["reincarnation-abortion-queue", "abortion-and-infant-life"],  ["true-crime-entertainment", "media-and-crime"],
   ["crime-and-tax-honesty", "tax-and-civic-honesty"],
 ]);
 
@@ -151,6 +163,15 @@ const topicCards = [
   ["103", "gender", "polygamy", "La poligamia dovrebbe essere legale solo per gli uomini."],
   ["105", "gender", "sex-work-consent", "La prostituzione dovrebbe essere completamente legale e libera."],
   ["108","relationships","sex-with-an-ex","Il sesso con un ex dovrebbe essere considerato accanimento terapeutico."],
+  ["111", "gender", "same-sex-parenting", "L’adozione da parte di coppie gay è meno rischiosa di quella da parte di molte coppie etero."],
+  ["112", "gender", "feminism", "Gli uomini che si dichiarano alleati del femminismo lo fanno principalmente per scopare."],
+  ["113", "family", "caregiver-inheritance", "Se tu e la badante siete entrambi interessati alla casa del nonno, dovrebbe vincere chi gli lava il culo."],
+  ["114", "religion", "resurrection-sacrifice", "Gesù ha sacrificato un fine settimana per l'umanità."],
+  ["115", "bioethics", "capital-punishment", "Il boia dovrebbe essere estratto a sorte tra i cittadini favorevoli alla pena di morte."],
+  ["116", "relationships", "sexual-performance", "Fingere un orgasmo dovrebbe essere considerato favoreggiamento dell'incompetenza."],
+  ["117", "money", "unpaid-experience", "È più dignitoso vendere foto dei piedi che lavorare gratuitamente per fare esperienza."],
+  ["118", "money", "workplace-family-rhetoric", "Le aziende che definiscono i dipendenti «una famiglia» dovrebbero includerli nel testamento."],
+  ["119", "bioethics", "reincarnation-abortion-queue", "Se la reincarnazione esiste, abortire significa semplicemente rimettersi in coda."],
 ];
 
 const topics = topicCards.map(([, category, subcategory, text]) => text);
