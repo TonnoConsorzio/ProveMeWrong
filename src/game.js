@@ -759,7 +759,58 @@ board.addEventListener("transitionend", (event) => {
   const incoming = speaker === "gandhi" ? "::before" : "::after";
   if (speaker && event.pseudoElement === incoming) board.dataset.cover = speaker;
 });
+async function discardCurrentCard() {
+  if (board.hidden || !match || !["reading", "research", "debate"].includes(match.phase) || match.discarding) return;
+  const active = match;
+  active.discarding = true;
+  clearTimeout(wakeup);
+  setMatchPhase("intro");
+  announce("Carta scartata.");
+  const rect = topicCard.getBoundingClientRect();
+  const halves = ["top", "bottom"].map((half) => {
+    const piece = topicCard.cloneNode(true);
+    piece.removeAttribute("id");
+    piece.removeAttribute("aria-live");
+    piece.setAttribute("aria-hidden", "true");
+    Object.assign(piece.style, {
+      position: "fixed", left: rect.left + "px", top: rect.top + "px",
+      width: rect.width + "px", height: rect.height + "px", margin: "0",
+      zIndex: "1000", pointerEvents: "none", overflow: "hidden",
+      clipPath: half === "top" ? "inset(0 0 50% 0)" : "inset(50% 0 0 0)",
+    });
+    document.body.append(piece);
+    return piece;
+  });
+  topicCard.hidden = true;
+  if (!reduceMotion.matches) {
+    await Promise.all(halves.map((piece, index) => animate(piece, [
+      { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+      { transform: index ? "translate(12vw,18vh) rotate(18deg)" : "translate(-12vw,-18vh) rotate(-18deg)", opacity: 0 },
+    ], { duration: 520, easing: "cubic-bezier(.2,.7,.25,1)" })));
+  } else {
+    await pauseForMotion(100);
+  }
+  halves.forEach((piece) => piece.remove());
+  if (match !== active) return;
+  delete active.discarding;
+  nextRound();
+}
+
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && archives.some((archive) => !archive.querySelector(".archive-card").hidden)) {
+    closeArchive();
+    return;
+  }
+  if (event.key.toLowerCase() === "r" && !event.defaultPrevented && !event.isComposing &&
+      !event.altKey && !event.ctrlKey && !event.metaKey && !board.hidden &&
+      !event.target.isContentEditable && !event.target.closest?.("input, textarea, select")) {
+    if (!event.repeat) {
+      event.preventDefault();
+      discardCurrentCard();
+    }
+    return;
+  }
+
   if (event.key === "Escape" && archives.some((archive) => !archive.querySelector(".archive-card").hidden)) {
     closeArchive();
     return;
