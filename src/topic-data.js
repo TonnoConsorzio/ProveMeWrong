@@ -108,7 +108,7 @@ const topicFamilyBySubcategory = new Map([
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
 const topicCards = [
   ["001","death","funeral-etiquette","Ai funerali, per ogni «era tanto buono» dovrebbe essere obbligatorio raccontare una porcata del morto."],
-  ["005","relationships","marriage-and-infidelity","È meno grave mettere le corna per una scopata che mettere la fede per un attico."],
+  ["005","relationships","marriage-and-infidelity","Tradire il partner per una notte è meno grave che sposarlo solo per mettere le mani sul suo attico."],
   ["008","death","funeral-sponsorship","Anche le bare dovrebbero avere gli sponsor come in Formula 1. «L’ultimo saluto a nonno Pino è offerto da Poltronesofà.»"],
   ["010","death","inheritance-dispute","Se al funerale nessuno litiga per l’eredità, tanto valeva mandare un’e-mail."],
   ["021", "nuclear", "atomic-bombings", "L’uso delle bombe atomiche su Hiroshima e Nagasaki è stato giustificato e necessario."],
