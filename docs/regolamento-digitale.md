@@ -40,7 +40,7 @@ Cerca il punto debole dell’affermazione. Porta un controesempio, mostra una co
 1. **Collega il computer alla TV** e apri il sito nello stesso browser che userai per la partita. Lo schermo mostra la plancia; il giudice usa tastiera e mouse.
 2. **Imposta la partita.** Ricerca va da 0 a 120 minuti (parte da 5); punti per vincere va da 1 a 99 (parte da 5).
 3. **Leggi la carta e fai ricerca.** La carta resta a schermo prima che parta il conto alla rovescia. A 0 minuti la ricerca viene saltata.
-4. **Dibattete senza conto alla rovescia.** Hitler apre; ogni pressione di **Spazio** passa la parola all’altra squadra.
+4. **Dibattete senza conto alla rovescia.** Hitler apre; ogni pressione di **Spazio** passa la parola all’altra squadra. Premendo **R**, il giudice scarta la carta e ne estrae subito un’altra.
 5. **Assegna martelletti solo durante il dibattito.** Ogni squadra ha il suo contatore. Il terzo colpo riduce il punteggio netto di uno e riparte da zero.
 6. **Assegna il punto.** Cliccare il punteggio interrompe il dibattito e archivia la carta per la squadra scelta. Il round dopo comincia automaticamente.
 7. **Guarda il riepilogo.** Quando una squadra raggiunge il traguardo, trovi punteggi, durata totale, dibattiti più breve e più lungo con chi li ha vinti e carte assegnate.
