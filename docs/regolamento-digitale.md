@@ -1,54 +1,63 @@
 # Tutorial Anti-Alberto: come si gioca a Prove Me Wrong
 
-**Prove Me Wrong** è una plancia digitale fan-made e non ufficiale per partite di dibattito a squadre. È ispirata al party game da tavolo [Dio, Hitler e Gandhi entrano in un bar…](https://www.asmodee.it/product/dio-hitler-e-gandhi-entrano-in-un-bar/), ma usa una propria interfaccia e un mazzo di carte dedicato.
+**Vuoi giocare subito? Leggi solo “La partita in 20 secondi”.** Il resto è consultabile quando serve.
 
-## In breve
+Prove Me Wrong è una plancia digitale fan-made e non ufficiale per dibattiti a squadre, ispirata al party game da tavolo [Dio, Hitler e Gandhi entrano in un bar…](https://www.asmodee.it/product/dio-hitler-e-gandhi-entrano-in-un-bar/). Non è affiliata ad Asmodee.
 
-Una persona fa da giudice e controlla la partita dal computer collegato alla TV. Gli altri giocatori discutono a squadre. A ogni round una carta propone un argomento e il dado sceglie il criterio con cui il giudice valuterà il dibattito. Il giudice assegna il punto quando vuole; vince la prima squadra che raggiunge il punteggio scelto all’inizio.
+## La partita in 20 secondi
 
-## Prima di iniziare
+1. Il giudice apre la [beta](https://tonnoconsorzio.github.io/ProveMeWrong/), sceglie i minuti di ricerca e i punti per vincere, poi preme **Inizia partita**. Metti 0 per saltare la ricerca.
+2. Il dado sceglie il criterio e compare la carta. **Gandhi difende la frase; Hitler la attacca.** Recitate la posizione assegnata: non serve crederci.
+3. Finita la ricerca, parte il dibattito. **Hitler comincia. Spazio cambia squadra.** Il dibattito non ha un timer.
+4. Quando vuole chiudere, il giudice clicca il punteggio della squadra vincente. La carta finisce accanto al punteggio.
+5. Vince chi raggiunge per primo i punti impostati. Tre colpi di martello alla stessa squadra tolgono un punto e azzerano il conteggio dei colpi.
 
-1. Apri la beta nel browser, a schermo intero se la proietti sulla TV.
-2. Imposta i minuti di ricerca: da 0 a 120. Il valore iniziale è 5; con 0 il timer di ricerca viene saltato.
-3. Imposta i punti necessari per vincere: da 1 a 99. Il valore iniziale è 5.
-4. Premi **Inizia partita**. Il dado sceglie il criterio e viene estratta una carta.
+## Chi fa cosa
 
-Il computer mostra la plancia; il giudice usa la tastiera e il mouse per gestire la partita. Non serve un account. Il salvataggio resta nel browser in cui stai giocando.
+### Giudice (Dio)
 
-## Un round, passo per passo
+- Prima della partita imposta ricerca e punti per vincere.
+- A ogni round guarda l’icona del criterio: la descrizione compare passandoci sopra con il mouse o portando il focus sull’icona.
+- Durante il dibattito alterna la parola con **Spazio** e decide quando assegnare il punto cliccando il punteggio vincente.
+- Se vuole richiamare una squadra, clicca uno dei suoi martelletti sotto il punteggio. Il terzo colpo sottrae un punto, se la squadra ne ha almeno uno.
 
-1. **Criterio e carta.** Il dado decide come valutare il round. La carta mostra l’affermazione da discutere.
-2. **Ricerca.** Parte il conto alla rovescia impostato nel menu. Se hai scelto 0, si passa al dibattito dopo la breve presentazione della carta.
-3. **Dibattito.** All’inizio parla la squadra di Hitler. Premi **Spazio** per passare il turno all’altra squadra. Non c’è un timer per il dibattito: decide il giudice quando fermarlo.
-4. **Martelletti.** Durante il dibattito il giudice può assegnare un colpo cliccando il martelletto sotto il punteggio della squadra. Al terzo colpo quella squadra perde un punto e il conteggio dei colpi riparte.
-5. **Sentenza.** Clicca il punteggio della squadra vincente. Il punto viene assegnato, la carta si archivia accanto al suo punteggio e parte il round successivo.
+### Squadra Gandhi: difendere
 
-## Criteri del dado
+Difendi l’affermazione della carta anche se non la condividi. Cerca il motivo più convincente, aggiungi un esempio e rispondi alle obiezioni.
 
-- **Senso dell’umorismo:** il giudice valuta battute e ironia.
-- **Abilità dialettiche:** valuta prove e argomentazioni logiche.
-- **Discorso ispirato:** valuta stile espressivo e capacità di persuadere.
-- **Velocità di ragionamento:** valuta solo la rapidità con cui arrivano le argomentazioni, indipendentemente da logica e veridicità.
-- **Improvvisazione:** il giudice valuta ciò che vuole; il suo volere è incontestabile.
+**Per partire:** «La frase può essere vera perché…» oppure «Un esempio che la sostiene è…»
 
-## Come funzionano i punti e i martelletti
+### Squadra Hitler: attaccare
 
-Ogni carta assegnata vale un punto alla squadra vincente. I tre colpi di martello sottraggono un punto; il punteggio non scende sotto zero. La squadra può quindi conservare la carta vinta anche se una penalità riduce il suo punteggio netto. L’archivio accanto al punteggio permette di rivedere le carte assegnate.
+Cerca il punto debole dell’affermazione. Porta un controesempio, mostra una conseguenza assurda o spiega perché l’argomento non regge.
 
-La partita finisce quando una squadra raggiunge il traguardo impostato all’avvio. Il riepilogo mostra il punteggio finale, la durata della partita, il dibattito più breve e quello più lungo con i rispettivi vincitori, e tutte le carte assegnate.
+**Per partire:** «Questa frase non regge perché…» oppure «Se fosse vera, allora dovremmo accettare anche che…»
 
-## Salvataggio e ripresa
+**Promemoria per tutti:** state interpretando una parte in un gioco di improvvisazione. Il giudice valuta la performance secondo il criterio del dado, non l’opinione personale dei giocatori.
 
-La partita si salva automaticamente nel browser durante il gioco. Dopo F5 o se riapri la pagina, puoi scegliere **Continua partita** oppure **Resetta partita**. Il salvataggio è locale: per ritrovare la partita usa lo stesso dispositivo e lo stesso browser. Se il timer di ricerca scade mentre la pagina è chiusa, al ritorno si apre il dibattito.
+## Avvio e svolgimento, passo per passo
 
-## Domande rapide
+1. **Collega il computer alla TV** e apri il sito nello stesso browser che userai per la partita. Lo schermo mostra la plancia; il giudice usa tastiera e mouse.
+2. **Imposta la partita.** Ricerca va da 0 a 120 minuti (parte da 5); punti per vincere va da 1 a 99 (parte da 5).
+3. **Leggi la carta e fai ricerca.** La carta resta a schermo prima che parta il conto alla rovescia. A 0 minuti la ricerca viene saltata.
+4. **Dibattete senza conto alla rovescia.** Hitler apre; ogni pressione di **Spazio** passa la parola all’altra squadra.
+5. **Assegna martelletti solo durante il dibattito.** Ogni squadra ha il suo contatore. Il terzo colpo riduce il punteggio netto di uno e riparte da zero.
+6. **Assegna il punto.** Cliccare il punteggio interrompe il dibattito e archivia la carta per la squadra scelta. Il round dopo comincia automaticamente.
+7. **Guarda il riepilogo.** Quando una squadra raggiunge il traguardo, trovi punteggi, durata totale, dibattiti più breve e più lungo con chi li ha vinti e carte assegnate.
 
-**Il dibattito ha un limite di tempo?** No. Il tempo impostato riguarda la ricerca; il giudice decide quando terminare il dibattito assegnando il punto.
+## Il dado: come vota Dio
 
-**Posso giocare senza ricerca?** Sì. Imposta Ricerca a 0.
+- **Senso dell’umorismo:** battute e ironia.
+- **Abilità dialettiche:** prove e argomentazioni logiche.
+- **Discorso ispirato:** stile e capacità di persuadere.
+- **Velocità di ragionamento:** solo rapidità, a prescindere da logica e veridicità.
+- **Improvvisazione:** Dio valuta ciò che vuole; il suo volere è incontestabile.
 
-**Come cambio squadra durante il dibattito?** Premi Spazio. Il turno passa da una squadra all’altra.
+## Se ti blocchi
 
-**La partita si perde se aggiorno la pagina?** No, puoi riprenderla dalla schermata di recupero finché il salvataggio locale è disponibile nello stesso browser.
-
-**È il timer ufficiale del gioco da tavolo?** No. Prove Me Wrong è un progetto digitale indipendente e non ufficiale; non è affiliato ad Asmodee.
+- **Non succede niente premendo Spazio?** Funziona solo quando il dibattito è iniziato.
+- **Vuoi fermare il dibattito?** Il giudice clicca il punteggio della squadra che ha vinto.
+- **La carta è stata assegnata?** Il numero accanto al punteggio apre l’archivio della squadra.
+- **Hai ricaricato la pagina?** Scegli **Continua partita**. **Resetta partita** cancella il salvataggio e torna alle impostazioni.
+- **Hai riaperto il sito su un altro browser o dispositivo?** Il salvataggio è locale: torna al browser e dispositivo usati per iniziare.
+- **Vuoi ripartire?** A fine partita premi **Rigioca** per usare le stesse impostazioni o **Cambia impostazioni** per modificarle.
