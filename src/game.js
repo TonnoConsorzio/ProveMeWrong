@@ -23,6 +23,7 @@ let pinnedCard = null;
 let wakeup;
 let audio;
 let soundOn = true;
+let tearTimer = null;
 
 for (const side of dieFaces) {
   const face = document.createElement("span");
@@ -56,6 +57,7 @@ function renderTopic(topic, criterion) {
 }
 
 function phase(name) {
+  if (!["reading", "research", "debate"].includes(name)) cancelTear();
   board.dataset.phase = name;
   for (const button of scoreButtons) button.disabled = name !== "debate";
   renderHammers();
@@ -651,6 +653,7 @@ function renderMatchScore(prefix, saved) {
 }
 
 function restore(saved) {
+  cancelTear();
   clearTimeout(wakeup);
   match = saved;
   pendingSave = null;
@@ -785,13 +788,36 @@ async function discardCurrentCard() {
   nextRound();
 }
 
+function cancelTear() {
+  clearTimeout(tearTimer);
+  tearTimer = null;
+  topicCard.classList.remove("tearing");
+}
+
 window.addEventListener("keydown", (event) => {
-  if ((event.code === "KeyR" || event.key?.toLowerCase() === "r") &&
-      !event.altKey && !event.ctrlKey && !event.metaKey && !board.hidden && !help.open) {
-    event.preventDefault();
-    if (!event.repeat) void discardCurrentCard();
-  }
+  if ((event.code !== "KeyR" && event.key?.toLowerCase() !== "r") ||
+      event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+      event.target.isContentEditable || event.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return;
+  if (help.open || board.hidden || !match || !["reading", "research", "debate"].includes(match.phase)) return;
+  event.preventDefault();
+  if (event.repeat || tearTimer !== null) return;
+  const active = match;
+  const current = match.current;
+  topicCard.classList.add("tearing");
+  tearTimer = setTimeout(() => {
+    cancelTear();
+    if (match === active && match.current === current && !help.open && !board.hidden &&
+        ["reading", "research", "debate"].includes(match.phase)) void discardCurrentCard();
+  }, 3000);
 }, true);
+
+window.addEventListener("keyup", (event) => {
+  if (event.code === "KeyR" || event.key?.toLowerCase() === "r") cancelTear();
+}, true);
+window.addEventListener("blur", cancelTear);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) cancelTear();
+});
 
 document.addEventListener("keydown", (event) => {
   if (!event.defaultPrevented && !event.isComposing && !event.repeat &&
@@ -800,15 +826,10 @@ document.addEventListener("keydown", (event) => {
       event.key.toLowerCase() === "h" && (!board.hidden || help.open)) {
     event.preventDefault();
     if (help.open) help.close();
-    else help.showModal();
+    else openHelp();
     return;
   }
   if (help.open) return;
-  if (event.key === "Escape" && archives.some((archive) => !archive.querySelector(".archive-card").hidden)) {
-    closeArchive();
-    return;
-  }
-
   if (event.key === "Escape" && archives.some((archive) => !archive.querySelector(".archive-card").hidden)) {
     closeArchive();
     return;
@@ -819,7 +840,11 @@ document.addEventListener("keydown", (event) => {
   event.preventDefault();
   if (!event.repeat) changeTurn();
 });
-$(".help-toggle").addEventListener("click", () => help.showModal());
+function openHelp() {
+  cancelTear();
+  help.showModal();
+}
+$(".help-toggle").addEventListener("click", openHelp);
 $(".help-close").addEventListener("click", () => help.close());
 for (const archive of archives) {
   const tabs = archive.querySelector(".archive-tabs");

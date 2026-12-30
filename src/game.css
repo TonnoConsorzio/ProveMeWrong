@@ -346,6 +346,22 @@ input[type="number"] {
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+.topic.tearing::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 48% 0 auto;
+  height: 8px;
+  background: #b91f2d;
+  clip-path: polygon(0 40%, 12% 25%, 18% 70%, 27% 20%, 39% 65%, 48% 15%, 59% 65%, 70% 20%, 81% 75%, 91% 25%, 100% 40%, 100% 90%, 0 90%);
+  transform-origin: left center;
+  animation: tear-progress 3s linear forwards;
+  pointer-events: none;
+}
+@keyframes tear-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .topic.tearing::after { animation: none; transform: none; }
+}
 .topic-text { display: block; padding-inline: 25px; }
 .topic-criterion { right: clamp(10px, 1.15vw, 20px); bottom: clamp(9px, 1.05vw, 18px); width: clamp(23px, 2.3vw, 36px); height: clamp(23px, 2.3vw, 36px); color: #66716f; opacity: .76; transform-origin: center; transition: color 180ms ease, opacity 180ms ease, transform 180ms cubic-bezier(.2,.8,.25,1); }
 .topic-criterion > svg { width: 72%; height: 72%; }
