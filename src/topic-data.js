@@ -181,7 +181,7 @@ const topicCards = [
   ["128", "money", "child-labor", "Il lavoro minorile dovrebbe tornare completamente legale."],
   ["129", "relationships", "arranged-marriage", "Il matrimonio combinato semplifica tutto. Quando tua madre ti chiede «Ma chi cazzo ti sei sposato?» puoi risponderle «Dimmelo tu»."],
   ["130", "bioethics", "abortion-voice", "Sull’aborto, chi ci ha messo soltanto il cazzo ha già dato il suo contributo."],
-  ["131", "gender", "public-brothels", "I Comuni dovrebbero togliere le puttane dalle strade e aprire bordelli in municipio. Almeno quando ti fottono puoi scegliere chi."],
+  ["131", "gender", "public-brothels", "È ora di togliere le puttane dalle strade e creare dei bordelli negli spazi comunali."],
   ["132", "technology", "ai-work", "L’intelligenza artificiale ci ruberà il lavoro e la nostra ultima mansione sarà insegnarle come si fa."],
   ["133", "technology", "ai-adoption", "Nel 2026 chi non usa l’AI è un coglione."],
 ];
