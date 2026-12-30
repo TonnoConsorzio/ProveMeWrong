@@ -24,6 +24,7 @@ let wakeup;
 let audio;
 let soundOn = true;
 let tearTimer = null;
+const tearPoints = [[0, 50], [5, 45], [15, 55], [25, 45], [35, 55], [45, 45], [55, 55], [65, 45], [75, 55], [85, 45], [95, 55], [100, 50]];
 
 for (const side of dieFaces) {
   const face = document.createElement("span");
@@ -756,35 +757,43 @@ async function discardCurrentCard() {
   const active = match;
   active.discarding = true;
   clearTimeout(wakeup);
-  setMatchPhase("intro");
   announce("Carta scartata.");
   const rect = topicCard.getBoundingClientRect();
-  const background = getComputedStyle(topicCard).backgroundColor;
+  const appearance = getComputedStyle(topicCard);
+  const forwardEdge = tearPoints.map(([x, y]) => `${x}% ${y}%`).join(", ");
+  const backwardEdge = [...tearPoints].reverse().map(([x, y]) => `${x}% ${y}%`).join(", ");
   const halves = ["top", "bottom"].map((half) => {
     const piece = topicCard.cloneNode(true);
     piece.removeAttribute("id");
     piece.removeAttribute("aria-live");
     piece.setAttribute("aria-hidden", "true");
     piece.classList.remove("tearing", "criterion-landed");
+    piece.classList.add("tear-piece");
+    piece.querySelector(".tear-cut")?.remove();
     piece.querySelectorAll("[tabindex]").forEach((element) => element.removeAttribute("tabindex"));
     Object.assign(piece.style, {
       position: "fixed", left: rect.left + "px", top: rect.top + "px",
       width: rect.width + "px", height: rect.height + "px", margin: "0",
-      zIndex: "1000", pointerEvents: "none", overflow: "hidden", backgroundColor: background,
+      zIndex: "1000", pointerEvents: "none", overflow: "hidden", backgroundColor: appearance.backgroundColor,
+      font: appearance.font, padding: appearance.padding, letterSpacing: appearance.letterSpacing,
       clipPath: half === "top"
-        ? "polygon(0 0,100% 0,100% 50%,94% 50.7%,87% 49.5%,80% 50.6%,73% 49.4%,66% 50.6%,59% 49.5%,52% 50.7%,45% 49.4%,38% 50.6%,31% 49.5%,24% 50.7%,17% 49.4%,10% 50.6%,4% 49.5%,0 50%)"
-        : "polygon(100% 50%,100% 100%,0 100%,0 50%,4% 49.5%,10% 50.6%,17% 49.4%,24% 50.7%,31% 49.5%,38% 50.6%,45% 49.4%,52% 50.7%,59% 49.5%,66% 50.6%,73% 49.4%,80% 50.6%,87% 49.5%,94% 50.7%)",
+        ? `polygon(0 0, 100% 0, ${backwardEdge})`
+        : `polygon(${forwardEdge}, 100% 100%, 0 100%)`,
     });
     document.body.append(piece);
     return piece;
   });
   topicCard.hidden = true;
+  // Lock gameplay now, keeping the current backdrop until the pieces leave.
+  active.phase = "intro";
+  saveMatch();
+  for (const button of scoreButtons) button.disabled = true;
   if (!reduceMotion.matches) {
     await Promise.all(halves.map((piece, index) => animate(piece, [
-      { transform: "translate(0, 0) rotate(0deg)", opacity: 1, offset: 0 },
-      { transform: index ? "translate(1.2%, 3%) rotate(1deg)" : "translate(-1.2%, -2%) rotate(-1deg)", opacity: 1, offset: .24 },
-      { transform: index ? "translate(5%, 22%) rotate(4deg)" : "translate(-5%, 13%) rotate(-4deg)", opacity: 0, offset: 1 },
-    ], { duration: 720, easing: "cubic-bezier(.33,.05,.3,1)" })));
+      { transform: "translateY(0)", opacity: 1, offset: 0 },
+      { transform: `translateY(${index ? 18 : -18}%)`, opacity: 1, offset: .65 },
+      { transform: `translateY(${index ? 35 : -35}%)`, opacity: 0, offset: 1 },
+    ], { duration: 520, easing: "ease-in-out" })));
   } else {
     await pauseForMotion(100);
   }
@@ -798,6 +807,7 @@ function cancelTear() {
   clearTimeout(tearTimer);
   tearTimer = null;
   topicCard.classList.remove("tearing");
+  topicCard.querySelector(".tear-cut")?.remove();
 }
 
 window.addEventListener("keydown", (event) => {
@@ -809,6 +819,15 @@ window.addEventListener("keydown", (event) => {
   if (event.repeat || tearTimer !== null) return;
   const active = match;
   const current = match.current;
+  const cut = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  cut.setAttribute("class", "tear-cut");
+  cut.setAttribute("viewBox", "0 0 100 100");
+  cut.setAttribute("preserveAspectRatio", "none");
+  cut.setAttribute("aria-hidden", "true");
+  const line = document.createElementNS(cut.namespaceURI, "polyline");
+  line.setAttribute("points", tearPoints.map(([x, y]) => `${x},${y}`).join(" "));
+  cut.append(line);
+  topicCard.append(cut);
   topicCard.classList.add("tearing");
   tearTimer = setTimeout(() => {
     cancelTear();
