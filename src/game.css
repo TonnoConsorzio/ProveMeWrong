@@ -184,7 +184,7 @@ input[type="number"] {
   inset: 0 0 calc(var(--portrait-size) + 5px);
   display: grid;
   place-items: center;
-  font: 900 calc(var(--score-width) * .81) / .95 var(--display);
+  font: 900 calc(var(--score-width) * .81) / .95 var(--display-heavy);
   font-variant-numeric: tabular-nums;
 }
 .score[data-wide="true"] .digit { font-size: calc(var(--score-width) * .62); }
