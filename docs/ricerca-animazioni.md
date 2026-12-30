@@ -1,0 +1,7 @@
+# Transizioni CSS e movimento ridotto
+
+- Una transizione interpola una proprietà tra valori nel tempo. Se la destinazione cambia durante la transizione, il browser può avviarne una nuova dal valore corrente; nel caso di ritorno allo stato iniziale la specifica prevede anche un accorciamento della durata. Per interazioni ripetute conviene aggiornare lo stato finale sullo stesso elemento e lasciare al browser l'interpolazione, senza attendere la fine prima di accettare il prossimo input. [CSS Transitions Level 1, avvio e inversione](https://www.w3.org/TR/css-transitions-1/#starting)
+- Una transizione interrotta può produrre `transitioncancel` invece di `transitionend`: non affidare soltanto a `transitionend` operazioni indispensabili o lo sblocco dei controlli. [CSS Transitions Level 2, eventi](https://www.w3.org/TR/css-transitions-2/#transition-events)
+- `@media (prefers-reduced-motion: reduce)` rileva la preferenza di ridurre il movimento. In questa modalità rimuovere o ridurre le transizioni decorative, mantenendo immediatamente visibile lo stato finale e le informazioni essenziali. [Media Queries Level 5, prefers-reduced-motion](https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion)
+
+Le specifiche citate sono documenti W3C in bozza; il comportamento effettivo va verificato nei browser di destinazione, anche cambiando rapidamente stato e attivando la preferenza di movimento ridotto.

@@ -168,14 +168,15 @@ input[type="number"] {
   border-radius: var(--score-radius);
   color: white;
   background: var(--team-color);
-  transition: filter 180ms;
+  transition: transform 220ms cubic-bezier(.2,.7,.25,1), filter 220ms ease;
 }
-.score:enabled:hover { filter: brightness(.91); }
-#board:has(.team-gandhi .score:hover) .portrait-gandhi,
-#board:has(.team-hitler .score:hover) .portrait-hitler,
-#board:has(.team-gandhi .score:focus-visible) .portrait-gandhi,
-#board:has(.team-hitler .score:focus-visible) .portrait-hitler {
-  transform: translateY(-10px) scale(1.12);
+.score:enabled:hover, .score:enabled:focus-visible { transform: translateY(-4px); filter: brightness(.95); }
+.score:enabled:active { transform: translateY(-1px); }
+#board:not([data-speaker="gandhi"]):has(.team-gandhi .score:enabled:hover) .portrait-gandhi,
+#board:not([data-speaker="hitler"]):has(.team-hitler .score:enabled:hover) .portrait-hitler,
+#board:not([data-speaker="gandhi"]):has(.team-gandhi .score:enabled:focus-visible) .portrait-gandhi,
+#board:not([data-speaker="hitler"]):has(.team-hitler .score:enabled:focus-visible) .portrait-hitler {
+  transform: translateY(-4px);
 }
 .score:focus-visible { outline-color: white; box-shadow: 0 0 0 7px var(--ink); }
 .digit {
@@ -194,7 +195,7 @@ input[type="number"] {
   color: white;
   z-index: 4;
   pointer-events: none;
-  transition: top var(--turn-motion), left var(--turn-motion), width var(--turn-motion);
+  transition: top var(--turn-motion), left var(--turn-motion), width var(--turn-motion), transform 220ms cubic-bezier(.2,.7,.25,1);
 }
 .portrait-gandhi { left: calc(var(--inset) + var(--portrait-offset)); }
 .portrait-hitler { left: calc(100% - var(--inset) - var(--score-width) + var(--portrait-offset)); }
@@ -203,11 +204,10 @@ input[type="number"] {
   left: calc((100% - var(--speaker-size)) / 2);
   width: var(--speaker-size);
 }
-.score.scored .digit { animation: flip 420ms ease-out both; }
+.score.scored .digit { animation: flip 520ms cubic-bezier(.22,.7,.22,1) both; transform-origin: center; backface-visibility: hidden; }
 @keyframes flip {
-  0% { opacity: .35; transform: perspective(350px) rotateX(-90deg); }
-  70% { opacity: 1; transform: perspective(350px) rotateX(6deg); }
-  100% { opacity: 1; transform: none; }
+  0% { opacity: .25; transform: perspective(450px) rotateX(-65deg) translateY(-5px); }
+  100% { opacity: 1; transform: perspective(450px) rotateX(0) translateY(0); }
 }
 
 .archive {
