@@ -168,12 +168,11 @@ input[type="number"] {
   border-radius: var(--score-radius);
   color: white;
   background: var(--team-color);
-  transition: transform 180ms, filter 180ms;
+  transition: filter 180ms;
 }
-.score:enabled:hover { transform: translateY(-3px); filter: brightness(.91); }
-.score:enabled:active { transform: scale(.97); }
-#board:has(.team-gandhi .score:enabled:hover) .portrait-gandhi,
-#board:has(.team-hitler .score:enabled:hover) .portrait-hitler,
+.score:enabled:hover { filter: brightness(.91); }
+#board:has(.team-gandhi .score:hover) .portrait-gandhi,
+#board:has(.team-hitler .score:hover) .portrait-hitler,
 #board:has(.team-gandhi .score:focus-visible) .portrait-gandhi,
 #board:has(.team-hitler .score:focus-visible) .portrait-hitler {
   transform: translateY(-10px) scale(1.12);
@@ -204,10 +203,11 @@ input[type="number"] {
   left: calc((100% - var(--speaker-size)) / 2);
   width: var(--speaker-size);
 }
-.score.scored .digit { animation: flip 510ms cubic-bezier(.15,.8,.2,1.15); }
+.score.scored .digit { animation: flip 420ms ease-out both; }
 @keyframes flip {
-  0% { transform: perspective(350px) rotateX(-93deg); }
-  65% { transform: perspective(350px) rotateX(10deg) scale(1.13); }
+  0% { opacity: .35; transform: perspective(350px) rotateX(-90deg); }
+  70% { opacity: 1; transform: perspective(350px) rotateX(6deg); }
+  100% { opacity: 1; transform: none; }
 }
 
 .archive {
