@@ -13,6 +13,7 @@ const topicCategoryNames = {
   relationships: "Relazioni, matrimonio e tradimenti",
   money: "Soldi, eredità e lavoro",
   media: "Media, crimine e intrattenimento",
+  technology: "Tecnologia e lavoro",
 };
 
 const topicSubcategoryNames = {
@@ -54,6 +55,19 @@ const topicSubcategoryNames = {
   "misogyny-and-mother-exception": "Misoginia e doppio standard",
   "true-crime-entertainment": "True crime e intrattenimento",
   "crime-and-tax-honesty": "Criminalità e onestà fiscale",
+  "premarital-sex": "Sesso e matrimonio",
+  "home-defense": "Difesa della casa",
+  "military-policing": "Militari e ordine pubblico",
+  "video-games": "Videogiochi",
+  "fast-fashion": "Fast fashion e consumi",
+  "datacenter-water": "Datacenter e risorse",
+  "gender-roles": "Ruoli di genere",
+  "child-labor": "Lavoro minorile",
+  "arranged-marriage": "Matrimonio combinato",
+  "abortion-voice": "Chi decide sull’aborto",
+  "public-brothels": "Prostituzione e spazi pubblici",
+  "ai-work": "Intelligenza artificiale e lavoro",
+  "ai-adoption": "Intelligenza artificiale e società",
 };
 
 const topicFamilyBySubcategory = new Map([
@@ -102,6 +116,17 @@ const topicFamilyBySubcategory = new Map([
   ["misogyny-and-mother-exception", "misogyny-and-gender-roles"],
   ["true-crime-entertainment", "media-and-crime"],
   ["crime-and-tax-honesty", "tax-and-civic-honesty"],
+  ["premarital-sex", "relationships-and-marriage"],
+  ["arranged-marriage", "relationships-and-marriage"],
+  ["gender-roles", "misogyny-and-gender-roles"],
+  ["abortion-voice", "abortion-and-infant-life"],
+  ["public-brothels", "sexual-consent-and-sex-work"],
+  ["ai-work", "ai-and-technology"],
+  ["ai-adoption", "ai-and-technology"],
+  ["home-defense", "security-and-public-order"],
+  ["military-policing", "security-and-public-order"],
+  ["fast-fashion", "consumption-and-environment"],
+  ["datacenter-water", "consumption-and-environment"],
 ]);
 
 // ID, area, sottotema. Un'area può contenere più sottotemi indipendenti.
@@ -146,6 +171,19 @@ const topicCards = [
   ["117", "money", "unpaid-experience", "È più dignitoso vendere foto dei piedi che lavorare gratuitamente per fare esperienza."],
   ["118", "money", "workplace-family-rhetoric", "Le aziende che definiscono i dipendenti «una famiglia» dovrebbero includerli nel testamento."],
   ["120", "gender", "misogyny-and-mother-exception", "Un uomo che sostiene che tutte le donne siano puttane dovrebbe portare prove per spiegare perché sua madre sia un’eccezione statistica."],
+  ["121", "relationships", "premarital-sex", "Il sesso prima del matrimonio è sbagliato."],
+  ["122", "power", "home-defense", "Se uno sconosciuto entra in casa mia, dovrei poter sparargli in qualsiasi caso."],
+  ["123", "power", "military-policing", "I militari dovrebbero scendere in piazza per contrastare la criminalità."],
+  ["124", "media", "video-games", "GTA 6 è una merda."],
+  ["125", "money", "fast-fashion", "Il fast fashion è una fortuna."],
+  ["126", "technology", "datacenter-water", "I datacenter non consumano tanta acqua quanto si dice."],
+  ["127", "gender", "gender-roles", "Il posto delle donne è la cucina."],
+  ["128", "money", "child-labor", "Il lavoro minorile dovrebbe tornare completamente legale."],
+  ["129", "relationships", "arranged-marriage", "Il matrimonio combinato rende tutto più semplice."],
+  ["130", "bioethics", "abortion-voice", "L’uomo, non avendo una vagina, non dovrebbe avere diritto di parola su cosa fare di un feto."],
+  ["131", "gender", "public-brothels", "Il comune dovrebbe togliere le prostitute dalle strade e aprire bordelli negli spazi pubblici."],
+  ["132", "technology", "ai-work", "L’AI ci ruberà il lavoro."],
+  ["133", "technology", "ai-adoption", "Nel 2026 chi non usa l’AI è un coglione."],
 ];
 
 const topics = topicCards.map(([, category, subcategory, text]) => text);
