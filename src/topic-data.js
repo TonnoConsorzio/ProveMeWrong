@@ -176,13 +176,13 @@ const topicCards = [
   ["123", "power", "military-policing", "I militari dovrebbero scendere in piazza per contrastare la criminalità."],
   ["124", "media", "video-games", "GTA 6 è una merda."],
   ["125", "money", "fast-fashion", "Il fast fashion è una fortuna."],
-  ["126", "technology", "datacenter-water", "I datacenter non consumano tanta acqua quanto si dice."],
+  ["126", "technology", "datacenter-water", "Se i datacenter consumassero tutta l’acqua che dicono, a forza di farmi riscrivere il curriculum avrei già prosciugato il lago di Como."],
   ["127", "gender", "gender-roles", "Il posto delle donne è la cucina."],
   ["128", "money", "child-labor", "Il lavoro minorile dovrebbe tornare completamente legale."],
-  ["129", "relationships", "arranged-marriage", "Il matrimonio combinato rende tutto più semplice."],
-  ["130", "bioethics", "abortion-voice", "L’uomo, non avendo una vagina, non dovrebbe avere diritto di parola su cosa fare di un feto."],
-  ["131", "gender", "public-brothels", "Il comune dovrebbe togliere le prostitute dalle strade e aprire bordelli negli spazi pubblici."],
-  ["132", "technology", "ai-work", "L’AI ci ruberà il lavoro."],
+  ["129", "relationships", "arranged-marriage", "Il matrimonio combinato semplifica tutto. Quando tua madre ti chiede «Ma chi cazzo ti sei sposato?» puoi risponderle «Dimmelo tu»."],
+  ["130", "bioethics", "abortion-voice", "Sull’aborto, chi ci ha messo soltanto il cazzo ha già dato il suo contributo."],
+  ["131", "gender", "public-brothels", "I Comuni dovrebbero togliere le prostitute dalle strade e aprire bordelli in municipio. Almeno quando ti fottono puoi scegliere chi."],
+  ["132", "technology", "ai-work", "L’intelligenza artificiale ci ruberà il lavoro e la nostra ultima mansione sarà insegnarle come si fa."],
   ["133", "technology", "ai-adoption", "Nel 2026 chi non usa l’AI è un coglione."],
 ];
 

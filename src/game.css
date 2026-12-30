@@ -4,6 +4,7 @@
   --red: #f72f35;
   --ink: #222222;
   --display: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --display-heavy: "Arial Black", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   color: var(--ink);
   background: var(--field);
   font-family: "Trebuchet MS", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -35,7 +36,7 @@ button:not(:disabled) { cursor: pointer; }
 }
 h1, h2 {
   margin: 0 0 25px;
-  font: 900 clamp(2.6rem, 8vw, 5.2rem) / 1 var(--display);
+  font: 900 clamp(2.6rem, 8vw, 5.2rem) / 1 var(--display-heavy);
   text-align: center;
   letter-spacing: -.035em;
 }
@@ -171,6 +172,12 @@ input[type="number"] {
 }
 .score:enabled:hover { transform: translateY(-3px); filter: brightness(.91); }
 .score:enabled:active { transform: scale(.97); }
+#board:has(.team-gandhi .score:enabled:hover) .portrait-gandhi,
+#board:has(.team-hitler .score:enabled:hover) .portrait-hitler,
+#board:has(.team-gandhi .score:focus-visible) .portrait-gandhi,
+#board:has(.team-hitler .score:focus-visible) .portrait-hitler {
+  transform: translateY(-10px) scale(1.12);
+}
 .score:focus-visible { outline-color: white; box-shadow: 0 0 0 7px var(--ink); }
 .digit {
   position: absolute;
@@ -340,9 +347,10 @@ input[type="number"] {
   border-radius: clamp(12px, 1.5vw, 28px);
   background: var(--paper);
   text-align: center;
+  font-family: var(--display-heavy);
   font-size: clamp(1.3rem, 2.65vw, 4.3rem);
-  font-weight: 800;
-  line-height: 1.46;
+  font-weight: 900;
+  line-height: 1.34;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -351,9 +359,10 @@ input[type="number"] {
   position: absolute;
   z-index: 3;
   inset: 48% 0 auto;
-  height: 8px;
-  background: #b91f2d;
+  height: 5px;
+  background: linear-gradient(to bottom, #fff 0 22%, #b8afa0 22% 43%, #fff 43% 66%, #80796f 66% 82%, transparent 82%);
   clip-path: polygon(0 40%, 12% 25%, 18% 70%, 27% 20%, 39% 65%, 48% 15%, 59% 65%, 70% 20%, 81% 75%, 91% 25%, 100% 40%, 100% 90%, 0 90%);
+  filter: drop-shadow(0 1px 1px #2225);
   transform-origin: left center;
   animation: tear-progress 3s linear forwards;
   pointer-events: none;
