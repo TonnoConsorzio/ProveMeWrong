@@ -759,18 +759,21 @@ async function discardCurrentCard() {
   setMatchPhase("intro");
   announce("Carta scartata.");
   const rect = topicCard.getBoundingClientRect();
+  const background = getComputedStyle(topicCard).backgroundColor;
   const halves = ["top", "bottom"].map((half) => {
     const piece = topicCard.cloneNode(true);
     piece.removeAttribute("id");
     piece.removeAttribute("aria-live");
     piece.setAttribute("aria-hidden", "true");
+    piece.classList.remove("tearing", "criterion-landed");
+    piece.querySelectorAll("[tabindex]").forEach((element) => element.removeAttribute("tabindex"));
     Object.assign(piece.style, {
       position: "fixed", left: rect.left + "px", top: rect.top + "px",
       width: rect.width + "px", height: rect.height + "px", margin: "0",
-      zIndex: "1000", pointerEvents: "none", overflow: "hidden",
+      zIndex: "1000", pointerEvents: "none", overflow: "hidden", backgroundColor: background,
       clipPath: half === "top"
-        ? "polygon(0 0,100% 0,100% 48%,96% 51%,90% 47%,84% 53%,78% 48%,72% 52%,66% 47%,60% 54%,54% 48%,48% 53%,42% 47%,36% 52%,30% 48%,24% 54%,18% 49%,12% 53%,6% 48%,0 52%)"
-        : "polygon(100% 48%,100% 100%,0 100%,0 52%,6% 48%,12% 53%,18% 49%,24% 54%,30% 48%,36% 52%,42% 47%,48% 53%,54% 48%,60% 54%,66% 47%,72% 52%,78% 48%,84% 53%,90% 47%,96% 51%)",
+        ? "polygon(0 0,100% 0,100% 50%,94% 50.7%,87% 49.5%,80% 50.6%,73% 49.4%,66% 50.6%,59% 49.5%,52% 50.7%,45% 49.4%,38% 50.6%,31% 49.5%,24% 50.7%,17% 49.4%,10% 50.6%,4% 49.5%,0 50%)"
+        : "polygon(100% 50%,100% 100%,0 100%,0 50%,4% 49.5%,10% 50.6%,17% 49.4%,24% 50.7%,31% 49.5%,38% 50.6%,45% 49.4%,52% 50.7%,59% 49.5%,66% 50.6%,73% 49.4%,80% 50.6%,87% 49.5%,94% 50.7%)",
     });
     document.body.append(piece);
     return piece;
@@ -778,9 +781,10 @@ async function discardCurrentCard() {
   topicCard.hidden = true;
   if (!reduceMotion.matches) {
     await Promise.all(halves.map((piece, index) => animate(piece, [
-      { transform: "perspective(900px) translateY(0) rotateX(0deg) rotate(0deg)", opacity: 1, filter: "drop-shadow(0 6px 12px #0002)" },
-      { transform: index ? "perspective(900px) translateY(16vh) rotateX(-14deg) rotate(2deg)" : "perspective(900px) translateY(-16vh) rotateX(14deg) rotate(-2deg)", opacity: 0, filter: "drop-shadow(0 1px 2px #0000)" },
-    ], { duration: 560, easing: "cubic-bezier(.35,.03,.24,1)" })));
+      { transform: "translate(0, 0) rotate(0deg)", opacity: 1, offset: 0 },
+      { transform: index ? "translate(1.2%, 3%) rotate(1deg)" : "translate(-1.2%, -2%) rotate(-1deg)", opacity: 1, offset: .24 },
+      { transform: index ? "translate(5%, 22%) rotate(4deg)" : "translate(-5%, 13%) rotate(-4deg)", opacity: 0, offset: 1 },
+    ], { duration: 720, easing: "cubic-bezier(.33,.05,.3,1)" })));
   } else {
     await pauseForMotion(100);
   }
