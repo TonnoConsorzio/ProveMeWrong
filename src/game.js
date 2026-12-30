@@ -5,6 +5,7 @@ const $ = (selector) => document.querySelector(selector);
 const setup = $("#setup");
 const resume = $("#resume");
 const board = $("#board");
+const help = $("#help");
 const finish = $("#finish");
 const topicCard = $("#topic");
 const countdown = $("#countdown");
@@ -786,13 +787,23 @@ async function discardCurrentCard() {
 
 window.addEventListener("keydown", (event) => {
   if ((event.code === "KeyR" || event.key?.toLowerCase() === "r") &&
-      !event.altKey && !event.ctrlKey && !event.metaKey && !board.hidden) {
+      !event.altKey && !event.ctrlKey && !event.metaKey && !board.hidden && !help.open) {
     event.preventDefault();
     if (!event.repeat) void discardCurrentCard();
   }
 }, true);
 
 document.addEventListener("keydown", (event) => {
+  if (!event.defaultPrevented && !event.isComposing && !event.repeat &&
+      !event.altKey && !event.ctrlKey && !event.metaKey &&
+      !event.target.isContentEditable && !event.target.closest?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])") &&
+      event.key.toLowerCase() === "h" && (!board.hidden || help.open)) {
+    event.preventDefault();
+    if (help.open) help.close();
+    else help.showModal();
+    return;
+  }
+  if (help.open) return;
   if (event.key === "Escape" && archives.some((archive) => !archive.querySelector(".archive-card").hidden)) {
     closeArchive();
     return;
@@ -808,6 +819,8 @@ document.addEventListener("keydown", (event) => {
   event.preventDefault();
   if (!event.repeat) changeTurn();
 });
+$(".help-toggle").addEventListener("click", () => help.showModal());
+$(".help-close").addEventListener("click", () => help.close());
 for (const archive of archives) {
   const tabs = archive.querySelector(".archive-tabs");
   tabs.addEventListener("pointerover", (event) => {

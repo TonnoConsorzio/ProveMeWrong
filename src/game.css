@@ -410,6 +410,39 @@ input[type="number"] {
 .sound-toggle:hover, .sound-toggle:focus-visible { background: white; opacity: 1; }
 .sound-toggle[aria-pressed="false"] { text-decoration: line-through; }
 [data-phase="debate"] .sound-toggle:not(:hover, :focus-visible) { opacity: 0; }
+.help-toggle {
+  position: absolute;
+  z-index: 3;
+  left: var(--inset);
+  bottom: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #203d34;
+  font-weight: 800;
+}
+.help-dialog {
+  width: min(52rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: clamp(20px, 3vw, 36px);
+  border: 0;
+  border-radius: 24px;
+  background: #fffdf6;
+  color: #172e27;
+  box-shadow: 0 20px 70px #0006;
+}
+.help-dialog::backdrop { background: #081b17b8; }
+.help-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.help-heading h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.7rem); }
+.help-close { width: 44px; height: 44px; border: 0; border-radius: 10px; background: #e3f2ee; color: inherit; font-size: 2rem; line-height: 1; }
+.help-note, .help-hint { font-size: 1rem; }
+.help-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem 2rem; }
+.help-steps h3 { margin: 0 0 .4rem; font-size: 1.3rem; }
+.help-steps p { margin: 0; font-size: 1.1rem; line-height: 1.45; }
+.help-dialog kbd, .help-toggle kbd { font: inherit; font-weight: 800; }
 
 .dice-scene {
   --die-size: clamp(54px, 7vmin, 104px);

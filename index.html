@@ -143,6 +143,7 @@
         </div>
       </div>
       <button class="sound-toggle" type="button" aria-label="Suoni" aria-pressed="true" title="Suoni">♪</button>
+      <button class="help-toggle" type="button" aria-haspopup="dialog" aria-keyshortcuts="H" title="Aiuto (H)">Aiuto <kbd>H</kbd></button>
     </section>
 
     <section id="finish" class="menu finish-screen" hidden aria-labelledby="winner">
@@ -166,6 +167,20 @@
       </div>
     </section>
   </main>
+  <dialog id="help" class="help-dialog" aria-labelledby="help-title">
+    <div class="help-heading">
+      <h2 id="help-title">Come si gioca</h2>
+      <button class="help-close" type="button" aria-label="Chiudi aiuto" autofocus>×</button>
+    </div>
+    <p class="help-note">Il tempo continua a scorrere mentre l’aiuto è aperto.</p>
+    <div class="help-steps">
+      <section><h3>Prima del dibattito</h3><p>Il dado sceglie il criterio. Leggete la carta e fate ricerca per il tempo impostato.</p></section>
+      <section><h3>Durante il dibattito</h3><p>Gandhi difende la frase, Hitler la attacca e parla per primo. Premi <kbd>Spazio</kbd> per passare la parola.</p></section>
+      <section><h3>La sentenza</h3><p>Il giudice clicca il punteggio della squadra vincente. Tre colpi di martello alla stessa squadra tolgono un punto, se ne ha almeno uno.</p></section>
+      <section><h3>Scartare una carta</h3><p>Durante il dibattito, tieni premuto <kbd>R</kbd> per 3 secondi. Rilascia prima per annullare.</p></section>
+    </div>
+    <p class="help-hint">Premi <kbd>H</kbd> o <kbd>Esc</kbd> per chiudere.</p>
+  </dialog>
   <span class="criterion-flight" id="criterion-flight" aria-hidden="true" hidden></span>
   <p id="storage-notice" class="storage-notice" role="status" hidden></p>
   <p class="sr" id="announce" role="status"></p>
